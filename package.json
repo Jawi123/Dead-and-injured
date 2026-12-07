@@ -1,0 +1,1 @@
+{ "name": "bored-together", "version": "1.0.0", "description": "Games for two", "main": "server.js", "scripts": { "start": "node server.js" }, "engines": { "node": ">=16" } }
