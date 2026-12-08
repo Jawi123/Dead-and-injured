@@ -1,37 +1,81 @@
-# Bored Together — Render deployment
+# Bored Together — setup
 
-## Project structure
+A private game room for two. No `npm install` needed (Node 18+).
 
 ```text
 bored-together/
-├── index.html
-├── server.js
-├── package.json
-├── music/
-│   ├── ms-jackson.m4a
-│   └── no-bad-grades.m4a
-└── fonts/
-    ├── Poppins-Bold.woff
-    ├── Poppins-Medium.woff
-    └── Poppins-Regular.woff
+├── index.html            the whole app
+├── server.js             server, games, Spotify sync, push notifications
+├── sw.js                 service worker (install + notifications)
+├── manifest.webmanifest  home-screen app info
+├── icons/                app icons
+├── music/                built-in songs
+├── fonts/
+└── data/                 created at runtime: rooms, uploads, voice notes, push keys (don't commit)
 ```
 
-## Deploy to Render
+## 1. Deploy to Render
 
-Create a **Web Service** from this repository and use:
+Web Service → Runtime **Node**, Build `npm install`, Start `npm start`.
 
-- Runtime: Node
-- Build command: `npm install`
-- Start command: `npm start`
-- Root directory: leave blank (unless you place this project inside a subfolder in GitHub)
-- Instance type: choose the plan you want
+### Keep your room, scores, songs and Spotify login across restarts (important)
 
-The server listens on `process.env.PORT` and serves both the game page and its API from the same service. No separate Netlify frontend is required for this deployment.
+Everything is saved to `data/`. On Render's **free** plan the disk is wiped on every deploy/restart, so you'd lose rooms, stats, uploads and have to reconnect Spotify.
+
+Fix: Render → your service → **Disks** → Add disk
+- Mount path: `/var/data`
+- Size: 1 GB is plenty
+
+Then **Environment** → add `DATA_DIR` = `/var/data`. (Disks need a paid instance — Starter is enough.)
+
+If you stay on free: the app still works, it just forgets everything after a restart.
+
+## 2. Spotify "listen together" (about 5 minutes, once)
+
+Spotify rules (2026): the developer account must have **Premium**, and an app in Development Mode can have up to **5 users** — plenty for two. Both of you need **Premium** for synced playback.
+
+1. Go to **https://developer.spotify.com/dashboard** and log in with your Premium account → **Create app**.
+   - App name/description: anything (e.g. "Bored Together").
+   - **Redirect URI**: `https://YOUR-APP.onrender.com/spotify/callback` (exactly, with your real Render URL).
+   - Tick **Web API**. Save.
+2. In the app → **User Management** → add **both** of your Spotify account emails (yours and your babe's).
+3. App → **Settings** → copy **Client ID** and **Client secret**.
+4. Render → **Environment** → add:
+   - `SPOTIFY_CLIENT_ID` = the Client ID
+   - `SPOTIFY_CLIENT_SECRET` = the Client secret
+   - (only if you use a custom domain) `SPOTIFY_REDIRECT_URI` = `https://your-domain/spotify/callback`
+5. Save → Render redeploys.
+
+### Using it
+- Each of you: Menu (⋯) → **Spotify together** → **Connect**. On iPhone, do this once in **Safari** (not the home-screen app) — it carries over.
+- One of you taps **Start listening together** and becomes the **DJ**.
+- Open the Spotify app on both phones (background is fine). Whatever the DJ plays — a playlist, a search, skip, pause — follows on the other phone within ~3 seconds, at the same position.
+- Search a song in Bored Together to play it for both. **Take the aux** makes you the DJ.
+- If it says "Open the Spotify app and play any song once": Spotify only controls phones where the app was used recently. Open it, play anything for a second, done.
+
+## 3. Install on the home screen + notifications
+
+- **iPhone (iOS 16.4+)**: Safari → Share ⬆︎ → **Add to Home Screen**. Open it from the home screen, join with the same name, then Menu → **Notifications**. iPhone only allows web notifications from the home-screen app.
+- **Android**: Chrome menu ⋮ → **Install app**, then Menu → **Notifications**.
+
+You get a notification when: it's your move, a bet or hint comes in, a voice note arrives, your partner nudges you, sends ❤️/😘/🥰, joins, or starts Spotify. You're only notified when the app isn't open in front of you.
+
+Push keys are generated automatically and stored in `data/vapid.json`. Optional env: `VAPID_SUBJECT` = `mailto:you@example.com`.
+
+## Environment variables
+
+| Variable | Needed for |
+|---|---|
+| `DATA_DIR` | Persistent storage path (use with a Render Disk) |
+| `SPOTIFY_CLIENT_ID`, `SPOTIFY_CLIENT_SECRET` | Spotify listen-together |
+| `SPOTIFY_REDIRECT_URI` | Only if the auto-detected `https://<host>/spotify/callback` is wrong |
+| `VAPID_SUBJECT` | Optional contact for push services |
 
 ## Notes
 
-- Room and player state is held in server memory. Restarting the service clears active rooms.
-- The three Poppins font files are in `fonts/`, matching the paths requested by `index.html` and `server.js`.
-- Songs live in `music/` and are listed in `TRACKS` at the top of `server.js`. To add a song, drop an `.m4a` in `music/` (lowercase letters, digits and dashes in the name) and add a line to `TRACKS`.
-- Rejoining from another browser/device: a player who joins with the **same name** gets their old seat back if they are on the same network (IP from `x-forwarded-for`, which Render sets) or if their old seat is offline. IPs are kept in memory only, never written to disk, and disappear when the room closes.
-- Removed players can't rejoin the same room from the same name + network for 30 minutes.
+- Rooms are kept for 30 days of inactivity. Keep using the same room and your stats keep growing.
+- Rejoining from another browser/device: join with **exactly the same name**. Same network or an offline seat → you get your seat back.
+- Uploaded songs: MP3/M4A/AAC/WAV up to 25 MB, max 40 per room. Stored in `data/uploads`.
+- Voice notes: up to 60 s, last 20 kept, stored in `data/voice`.
+- Built-in songs are listed in `TRACKS` at the top of `server.js`.
+- IPs, Spotify tokens and push subscriptions are stored only in `data/rooms.json` on your own server.

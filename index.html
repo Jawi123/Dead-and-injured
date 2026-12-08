@@ -2,6 +2,13 @@
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#2a0711">
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="icon" href="/icon-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Bored Together">
 <title>Bored Together</title>
 <style>
 :root{--surface:rgba(255,236,220,.06);--surface2:rgba(255,236,220,.11);--line:rgba(226,189,120,.2);--ink:#fbf1e4;--mut:#bba3a8;--gold:#e5c07b;--gold2:#b8914f;--red:#e0314b;--red2:#a3162f;--dead:#ff7a8a;--bg:#1d050c;--serif:Poppins,"Segoe UI",system-ui,sans-serif;--sans:Poppins,"Segoe UI",system-ui,sans-serif}
@@ -210,7 +217,7 @@ body.docked #toast{bottom:calc(env(safe-area-inset-bottom) + 96px)}
 .ill-music{display:flex;align-items:flex-end;gap:7px;height:110px}.ill-music i{width:12px;border-radius:6px;background:linear-gradient(180deg,var(--gold),var(--red));animation:eq 1s ease-in-out infinite alternate;height:30%}
 .ill-music i:nth-child(2){animation-delay:-.2s;animation-duration:.8s}.ill-music i:nth-child(3){animation-delay:-.5s;animation-duration:1.2s}.ill-music i:nth-child(4){animation-delay:-.1s}.ill-music i:nth-child(5){animation-delay:-.7s;animation-duration:.7s}.ill-music i:nth-child(6){animation-delay:-.3s;animation-duration:1.1s}.ill-music i:nth-child(7){animation-delay:-.6s;animation-duration:.9s}
 @keyframes eq{to{height:100%}}
-.ill-door{font-size:70px;position:relative}.ill-door::after{content:"🏃";position:absolute;font-size:40px;left:60%;bottom:0;animation:run 2.6s infinite}@keyframes run{0%{transform:translateX(-60px);opacity:0}30%{opacity:1}70%{transform:translateX(30px);opacity:1}100%{transform:translateX(60px);opacity:0}}
+.ill-door{font-size:84px;position:relative;color:var(--gold);display:flex}.ill-door .run{position:absolute;display:flex;font-size:38px;left:62%;bottom:4px;color:var(--ink);animation:run 2.6s infinite}@keyframes run{0%{transform:translateX(-60px);opacity:0}30%{opacity:1}70%{transform:translateX(30px);opacity:1}100%{transform:translateX(60px);opacity:0}}
 /* music sheet */
 .msheet{text-align:center}
 #viz{width:100%;height:300px;display:block;margin:-4px 0 6px}
@@ -222,30 +229,247 @@ body.docked #toast{bottom:calc(env(safe-area-inset-bottom) + 96px)}
 .vmodes{display:flex;justify-content:center;gap:6px;margin:0 0 6px}.vmodes button{padding:6px 12px;border-radius:99px;font-size:12px;color:var(--mut);background:var(--surface)}.vmodes button.sel{background:rgba(229,192,123,.2);color:var(--gold)}
 .mnote{font-size:12.5px;color:var(--mut);margin:14px 0 0}
 .tgl{display:flex;justify-content:space-between;align-items:center;width:100%;padding:14px 2px;border-bottom:1px solid var(--line);font-size:14.5px}.tgl i{width:42px;height:24px;border-radius:12px;background:var(--surface2);position:relative;transition:.2s}.tgl i::after{content:"";position:absolute;top:3px;left:3px;width:18px;height:18px;border-radius:50%;background:var(--mut);transition:.2s}.tgl.on i{background:var(--red)}.tgl.on i::after{left:21px;background:#fff}
-.custom{display:flex;gap:8px;margin-bottom:16px}.custom input{flex:1;background:var(--surface);border:1px solid var(--line);border-radius:14px;color:var(--ink);font:inherit;font-size:15px;padding:12px 14px;outline:0}.custom input:focus{border-color:var(--gold)}
+.custom{display:flex;gap:8px;margin-bottom:16px}.custom input{flex:1;min-width:0;background:var(--surface);border:1px solid var(--line);border-radius:14px;color:var(--ink);font:inherit;font-size:15px;padding:12px 14px;outline:0}.custom input:focus{border-color:var(--gold)}
 
+
+/* ---------- tray (reactions, nudge, voice) */
+#tray{position:fixed;right:max(14px,calc(50% - 250px));bottom:calc(env(safe-area-inset-bottom) + 84px);z-index:41}
+#tray:empty{display:none}
+.fab{width:54px;height:54px;border-radius:50%;font-size:24px;background:linear-gradient(180deg,var(--red),var(--red2));box-shadow:0 14px 30px -10px var(--red),inset 0 1px 0 #fff4;display:grid;place-items:center;margin-left:auto;position:relative}
+.fab .dot{position:absolute;top:2px;right:2px;width:13px;height:13px;border-radius:50%;background:var(--gold);border:2px solid #2a0711}
+.tpanel{position:absolute;right:0;bottom:66px;width:min(330px,calc(100vw - 28px));padding:14px;border-radius:22px;background:rgba(42,9,19,.94);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border:1px solid rgba(229,192,123,.28);box-shadow:0 24px 50px -16px #000;animation:popin2 .3s cubic-bezier(.2,1.2,.3,1);transform-origin:bottom right}
+@keyframes popin2{from{opacity:0;transform:scale(.85) translateY(10px)}}
+.rx{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin-bottom:10px}.rx button{font-size:26px;height:48px;border-radius:14px;background:var(--surface)}.rx button:active{transform:scale(1.25)}
+.trow2{display:flex;gap:8px}.trow2 button{flex:1;height:46px;border-radius:14px;font-size:14px;font-weight:600;border:1px solid var(--line);color:var(--ink)}
+.trow2 .rec{background:linear-gradient(180deg,var(--red),var(--red2));border:0}.trow2 .rec.on{animation:glow 1.2s infinite;background:#ff3b5c}
+.vl{margin-top:10px;max-height:180px;overflow:auto}.vn{display:flex;align-items:center;gap:10px;padding:8px 2px;border-top:1px solid var(--line);font-size:13px}.vn button{width:34px;height:34px;border-radius:50%;background:var(--ink);color:#2a0711;font-size:12px;flex:none}.vn small{color:var(--mut)}
+.tlabel{font-size:10.5px;letter-spacing:.2em;text-transform:uppercase;color:var(--gold);margin:12px 0 4px;font-weight:600}
+.flyer{position:fixed;bottom:-60px;font-size:38px;pointer-events:none;z-index:70;animation:fly linear forwards}@keyframes fly{0%{transform:translate(0,0) scale(.6);opacity:0}10%{opacity:1}100%{transform:translate(var(--dx),-108vh) scale(1.3) rotate(var(--rt));opacity:.85}}
+.nudgefx{position:fixed;inset:0;pointer-events:none;z-index:69;box-shadow:inset 0 0 120px 30px rgba(224,49,75,.65);animation:nudge 1.6s ease-out forwards}@keyframes nudge{0%,40%{opacity:1}100%{opacity:0}}
+body.shakey #app{animation:shake .4s 2}
+#vb{position:fixed;left:50%;top:calc(env(safe-area-inset-top) + 12px);transform:translateX(-50%);z-index:75;width:min(400px,calc(100% - 24px))}#vb:empty{display:none}
+.vbub{display:flex;align-items:center;gap:12px;padding:10px 12px;border-radius:18px;background:rgba(42,9,19,.95);border:1px solid var(--gold2);box-shadow:0 20px 40px -14px #000;animation:slide .35s}.vbub b{font-weight:600;font-size:14px}.vbub small{display:block;color:var(--mut);font-size:12px}.vbub .t{flex:1}
+.vbub .p{width:42px;height:42px;border-radius:50%;background:var(--gold);color:#2b1507;font-size:15px}.vbub .x{color:var(--mut);padding:6px}
+/* timer & hints */
+.clock{font-variant-numeric:tabular-nums;color:var(--gold);font-weight:600}
+.hints{display:flex;gap:6px;flex-wrap:wrap;margin:-6px 0 12px}.hintc{font-size:12.5px;padding:6px 11px;border-radius:99px;background:rgba(229,192,123,.16);color:var(--gold);border:1px solid rgba(229,192,123,.3)}
+.buyhint{font-size:13px;font-weight:500;color:var(--gold);border:1px dashed rgba(229,192,123,.45);border-radius:12px;padding:9px 12px;display:block;margin:0 auto 14px}
+.rec{color:var(--gold);font-weight:600}
+/* truth or dare */
+.lvls{display:flex;gap:6px;margin:0 0 16px}.lvls button{flex:1;padding:9px 6px;border-radius:12px;background:var(--surface);font-size:13px;color:var(--mut)}.lvls button.sel{background:linear-gradient(180deg,var(--red),var(--red2));color:#fff;font-weight:600}.lvls button:disabled:not(.sel){opacity:.4}
+.todpick{display:grid;grid-template-columns:1fr 1fr;gap:12px}.todpick button{height:150px;border-radius:24px;font:700 24px var(--serif);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;background:linear-gradient(135deg,rgba(229,192,123,.3),rgba(184,145,79,.12));border:1px solid var(--gold2)}
+.todpick button span{font-size:40px}.todpick button.dare{background:linear-gradient(135deg,rgba(224,49,75,.45),rgba(163,22,47,.2));border-color:var(--red)}
+.todcard{padding:28px 22px;border-radius:26px;text-align:center;margin:0 0 16px;background:linear-gradient(135deg,rgba(229,192,123,.22),rgba(184,145,79,.06));border:1px solid var(--gold2);animation:cardin .6s cubic-bezier(.2,1.1,.3,1);transform-style:preserve-3d}
+.todcard.dare{background:linear-gradient(135deg,rgba(224,49,75,.42),rgba(163,22,47,.14));border-color:var(--red)}
+.todcard small{font-size:11px;letter-spacing:.24em;text-transform:uppercase;color:var(--gold);font-weight:600}.todcard p{font:500 clamp(21px,6vw,25px)/1.35 var(--serif);margin:10px 0 0}
+@keyframes cardin{from{transform:rotateY(90deg) scale(.9);opacity:0}}
+.todacts{display:flex;gap:10px}.todacts .btn{flex:1}
+.todscore{display:flex;justify-content:center;gap:18px;font-size:13px;color:var(--mut);margin-top:16px}
+/* stats */
+.stg{display:grid;grid-template-columns:1fr auto auto;gap:0;border-top:1px solid var(--line)}.stg>div{padding:10px 4px;border-bottom:1px solid var(--line);font-size:14px}.stg .h{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--gold)}.stg .v{text-align:center;min-width:64px;font-variant-numeric:tabular-nums}.stg .v.lead{color:var(--gold);font-weight:700}
+.stbig{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:6px}.stbig div{padding:14px;border-radius:16px;background:var(--surface);text-align:center}.stbig b{display:block;font:600 26px var(--serif)}.stbig small{color:var(--mut);font-size:12px}
+.lb{display:flex;align-items:center;gap:10px;padding:10px 2px;border-bottom:1px solid var(--line);font-size:14px}.lb .r{width:24px;color:var(--gold2)}.lb .t{flex:1}.lb small{color:var(--mut);font-size:12px;display:block}.lb b{font-variant-numeric:tabular-nums}
+/* spotify */
+.spg{color:#1ed760}
+/* icons */
+.i{width:1em;height:1em;flex:none;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;vertical-align:-.14em}
+.i.fill{fill:currentColor}.i.sp{stroke:none}
+.i.g1{color:#e5c07b}.i.g2{color:#d6d9df}.i.g3{color:#cd8a55}
+.mi span{display:grid;place-items:center;color:var(--gold)}.mi.danger span{color:var(--dead)}
+.tgl span .i{color:var(--gold);margin-right:6px}
+.gm .no{color:var(--gold);display:grid;place-items:center}
+.howhero span{color:var(--gold);display:grid;place-items:center}
+.confirm .e{color:var(--gold);display:flex;justify-content:center}
+.betcard .e,.stake span{color:var(--gold);display:grid;place-items:center}
+.todpick button span{display:grid}
+.ill-games div span{color:var(--gold);display:grid}
+.ill-pair .h{color:var(--red);display:grid}
+.ill-bet .card div:first-child{color:#fff}
+.stg .i,.tlabel .i{color:var(--gold);margin-right:4px}
+.sh .x{display:grid;place-items:center}
+.sh h3{display:flex;align-items:center;gap:10px}.sh h3 .i:not(.sp){color:var(--gold)}.sh h3 .sp{font-size:32px}
+.sh h3 small.spsub{display:block;font:400 12.5px var(--sans);color:var(--mut);letter-spacing:0;margin-top:1px}
+#toast .i{margin-right:8px;color:var(--gold)}
+.eyebrow .i,.howbtn .i,.hintc .i,.buyhint .i,.betbtn .i{color:var(--gold)}
+/* Wavelength: floating notes behind the sheet */
+.sheet.spx{overflow:hidden;display:flex;flex-direction:column}
+.spbody{position:relative;z-index:1;flex:1;min-height:0;overflow:auto;margin:0 -22px;padding:0 22px}
+.spfx{position:absolute;inset:0;pointer-events:none;overflow:hidden;z-index:0;border-radius:inherit}
+#amb{position:fixed;inset:0;pointer-events:none;z-index:0;overflow:hidden}
+#amb>span{position:absolute;bottom:-90px;line-height:1;display:flex;opacity:0;animation:amb linear infinite;will-change:transform}
+@keyframes amb{0%{transform:translate(0,0) rotate(var(--r0));opacity:0}10%,85%{opacity:var(--o)}100%{transform:translate(var(--dx),calc(-100vh - 140px)) rotate(var(--r1));opacity:0}}
+.fbub{display:flex;gap:.18em;align-items:center;padding:.36em .58em;border-radius:1em 1em 1em .25em;background:currentColor}
+.fbub.r{border-radius:1em 1em .25em 1em}.fbub i{width:.26em;height:.26em;border-radius:50%;background:#2a0711}
+.sheet.chat .spbody{display:flex;flex-direction:column;overflow:hidden}
+.spfx>span{position:absolute;bottom:-70px;line-height:1;opacity:0;display:flex;animation:note linear infinite;font-family:"Segoe UI Symbol",sans-serif}
+@keyframes note{0%{transform:translate(0,0) rotate(var(--r0));opacity:0}12%,82%{opacity:var(--o)}100%{transform:translate(var(--dx),calc(-88dvh - 90px)) rotate(var(--r1));opacity:0}}
+/* chat */
+.sheet.chat{height:88dvh;display:flex;flex-direction:column;overflow:hidden;padding-bottom:calc(env(safe-area-inset-bottom) + 12px)}
+.chath{display:flex;align-items:center;gap:12px;margin:0;padding-bottom:12px;border-bottom:1px solid var(--line)}
+.chath .t{flex:1;min-width:0}.chath b{display:block;font:600 17px var(--serif);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.chath small{color:var(--mut);font-size:12.5px;display:flex;align-items:center;gap:6px}
+.chath small>i{width:7px;height:7px;border-radius:50%;background:var(--mut)}.chath small.on>i{background:#4ade80;box-shadow:0 0 0 3px rgba(74,222,128,.18)}.chath small.typ{color:var(--gold)}
+.chath .hb{width:38px;height:38px;border-radius:50%;background:var(--surface);color:var(--gold);display:grid;place-items:center;font-size:17px;flex:none}
+.clist{flex:1;min-height:0;overflow-y:auto;padding:10px 2px 8px;display:flex;flex-direction:column;gap:3px;overscroll-behavior:contain}
+.cday{align-self:center;font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--mut);margin:12px 0 6px;padding:4px 11px;border-radius:99px;background:var(--surface)}
+.cm{max-width:80%;align-self:flex-start;padding:8px 13px 6px;border-radius:18px 18px 18px 6px;background:rgba(255,236,220,.1);font-size:15px;line-height:1.4;overflow-wrap:anywhere;animation:cmin .25s}
+.cm.me{align-self:flex-end;border-radius:18px 18px 6px 18px;background:linear-gradient(180deg,var(--red),var(--red2));color:#fff}
+.cm.gap{margin-top:9px}
+.cm time{display:block;text-align:right;font-size:10.5px;color:rgba(251,241,228,.5);margin-top:1px}.cm.me time{color:rgba(255,255,255,.72)}
+@keyframes cmin{from{opacity:0;transform:translateY(6px)}}
+.seen{align-self:flex-end;font-size:11px;color:var(--mut);margin:3px 4px 0;display:flex;gap:4px;align-items:center}.seen .i{color:#4ade80}
+.cvn{display:flex;align-items:center;gap:10px;min-width:200px;padding-top:2px}
+.cvn .vp{width:36px;height:36px;border-radius:50%;background:var(--ink);color:#2a0711;display:grid;place-items:center;font-size:14px;flex:none}.cm.me .cvn .vp{background:#fff;color:var(--red2)}
+.cvn .vp .i+.i{display:none}.cvn .vp.on .i{display:none}.cvn .vp.on .i+.i{display:block}
+.cvn .wv{flex:1;display:flex;align-items:center;gap:2px;height:26px}.cvn .wv i{flex:1;border-radius:2px;background:currentColor;opacity:.55}
+.cvn .vp.on+.wv i{animation:wv .7s ease-in-out infinite alternate;opacity:.9}.cvn .vp.on+.wv i:nth-child(odd){animation-delay:-.35s}
+@keyframes wv{to{transform:scaleY(.35)}}
+.cvn small{font-size:12px;opacity:.85;font-variant-numeric:tabular-nums}
+.cempty{margin:auto;text-align:center;color:var(--mut);font-size:14px;padding:20px;max-width:26ch}.cempty .i{font-size:42px;color:var(--gold);display:block;margin:0 auto 12px}
+.crx{display:flex;gap:4px;overflow-x:auto;padding:8px 0 0;scrollbar-width:none}.crx::-webkit-scrollbar{display:none}.crx button{font-size:24px;height:42px;min-width:44px;border-radius:12px;background:var(--surface)}
+.ccomp{display:flex;align-items:flex-end;gap:8px;padding-top:10px;margin-top:8px;border-top:1px solid var(--line)}
+.ccomp textarea{flex:1;min-width:0;resize:none;max-height:120px;height:44px;background:var(--surface);border:1px solid var(--line);border-radius:22px;color:var(--ink);font:inherit;font-size:15px;padding:11px 16px;outline:0;line-height:1.4}
+.ccomp textarea:focus{border-color:var(--gold)}
+.cb2{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;font-size:19px;flex:none;background:var(--surface);color:var(--gold)}
+.cb2.send{background:linear-gradient(180deg,var(--red),var(--red2));color:#fff;box-shadow:0 10px 20px -10px var(--red)}
+.crec{flex:1;display:flex;align-items:center;gap:10px;height:44px;padding:0 16px;border-radius:22px;background:rgba(224,49,75,.16);border:1px solid rgba(224,49,75,.4);font-size:14px}
+.crec>i{width:10px;height:10px;border-radius:50%;background:#ff3b5c;animation:blinkr 1s infinite}@keyframes blinkr{50%{opacity:.25}}
+.crec span{flex:1;color:var(--mut)}
+.pb .cnt{position:absolute;top:1px;right:0;min-width:17px;height:17px;padding:0 4px;border-radius:9px;background:var(--gold);color:#2b1507;font:700 10.5px/17px var(--sans)}
+.vbub .t{cursor:pointer}
+/* 3D avatars */
+.a3d{width:78%;height:78%;object-fit:contain;filter:drop-shadow(0 3px 3px rgba(0,0,0,.45));pointer-events:none;user-select:none;-webkit-user-drag:none}
+.avpick .a3d{width:82%;height:82%;transition:transform .2s}.avpick:hover .a3d,.avpick.sel .a3d{transform:scale(1.1) rotate(-6deg)}
+.av.sm .a3d{width:88%;height:88%}.mi .a3d{width:26px;height:26px}
+.a3d.in{width:1.35em;height:1.35em;vertical-align:-.38em;filter:drop-shadow(0 1px 2px rgba(0,0,0,.4))}
+.av.sm2{width:34px;height:34px}
+.ill-pair .a .a3d{animation:bob 2.8s ease-in-out infinite}@keyframes bob{50%{transform:translateY(-4px) rotate(4deg)}}
+/* 3D question cards */
+.qstack{position:relative;perspective:1000px;margin:4px 8px 26px;isolation:isolate}
+.qstack::before,.qstack::after{content:"";position:absolute;left:5%;right:5%;top:10px;bottom:-10px;border-radius:24px;background:linear-gradient(160deg,#4a0f20,#26060f);border:1px solid rgba(229,192,123,.16);z-index:0}
+.qstack::after{left:11%;right:11%;top:18px;bottom:-20px;opacity:.55;z-index:-1}
+.qstack>*{position:relative;z-index:1;transform:rotateX(5deg);transform-origin:50% 100%;box-shadow:0 26px 40px -22px #000,inset 0 1px 0 rgba(255,255,255,.14),inset 0 -12px 30px -18px rgba(0,0,0,.6)}
+.qstack.flip>*{animation:qflip .75s cubic-bezier(.2,1.1,.3,1)}
+@keyframes qflip{from{transform:rotateY(-95deg) rotateX(5deg) translateZ(40px);opacity:0}}
+.qcard{padding:22px 20px 24px;border-radius:24px;text-align:center;background:linear-gradient(150deg,#64152c 0%,#3a0b18 55%,#2a0712 100%);border:1px solid rgba(229,192,123,.38)}
+.qcard::after,.qstack .todcard::after{content:"";position:absolute;inset:0;border-radius:inherit;background:linear-gradient(115deg,rgba(255,255,255,.14),transparent 40%);pointer-events:none}
+.qcard small{font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:var(--gold);font-weight:600}
+.qcard .q{margin:8px 0 0}
+.qstack .todcard{margin:0;animation:none}
+.big{box-shadow:0 6px 0 rgba(0,0,0,.3),0 16px 28px -16px #000}.big:active:not(:disabled){transform:translateY(4px);box-shadow:0 2px 0 rgba(0,0,0,.3)}
+.opt{box-shadow:0 4px 0 rgba(0,0,0,.25)}.opt:active:not(:disabled){transform:translateY(3px);box-shadow:0 1px 0 rgba(0,0,0,.25)}
+.todpick button{box-shadow:0 7px 0 rgba(0,0,0,.3),0 18px 30px -16px #000}.todpick button:active{transform:translateY(5px);box-shadow:0 2px 0 rgba(0,0,0,.3)}
+/* truth or dare answers */
+.todprog{text-align:center;font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--mut);margin:-4px 0 14px}
+.todans{margin:0 0 12px}.todans>small{display:block;font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--gold);font-weight:600;margin:0 0 8px;text-align:center}
+.todans-txt{padding:14px 16px;border-radius:18px;background:rgba(255,236,220,.09);font-size:16px;line-height:1.45;overflow-wrap:anywhere;animation:cmin .3s}
+.todans-live{display:flex;align-items:center;justify-content:center;gap:8px;padding:14px;border-radius:18px;background:rgba(74,222,128,.12);color:#86efac;font-weight:600}
+.todvn{padding:12px 14px;border-radius:18px;background:rgba(255,236,220,.09);color:var(--ink)}
+.todcomp{border-top:0;margin-top:0;padding-top:0}
+.btn.sp1{margin-top:12px}
+.btn.spgo{background:#1ed760;color:#06260f;box-shadow:0 14px 28px -14px #1ed760}
+.spntag{display:flex;align-items:center;justify-content:center;gap:8px;margin:0 0 4px!important}.spntag .sp{font-size:18px}
+/* new-feature illustrations */
+.ill-new{position:relative;width:124px;height:124px}
+.ill-new .orb{display:grid;place-items:center;width:124px;height:124px;border-radius:50%;font-size:124px;animation:spp 1.8s infinite}
+.ill-new .badge{position:absolute;top:-2px;right:-30px;background:var(--gold);color:#2b1507;font-weight:700;font-size:11px;letter-spacing:.18em;padding:5px 10px;border-radius:99px;transform:rotate(8deg);box-shadow:0 8px 20px -8px #000}
+.ill-conn{width:250px;display:grid;gap:8px}
+.ill-conn .cr{display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:14px;background:rgba(255,236,220,.08);text-align:left;font-size:13px}
+.ill-conn .cav{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;background:rgba(229,192,123,.18);color:var(--gold);font-size:15px;flex:none}
+.ill-conn .ct{flex:1;min-width:0}.ill-conn .ct b{display:block;font-weight:600}.ill-conn .ct small{display:grid;color:var(--mut);font-size:11px}
+.ill-conn em{font-style:normal;grid-area:1/1}.ill-conn .ct .b{color:#1ed760}
+.ill-conn .cb{display:grid;place-items:center;min-width:76px;height:28px;border-radius:99px;background:#1ed760;color:#06260f;font-weight:700;font-size:12px;animation:cbg 4s infinite}
+.ill-conn .cb .b{color:#1ed760;font-size:16px;display:grid}
+.ill-conn .a{animation:ca 4s infinite}.ill-conn .b{opacity:0;animation:cb 4s infinite}
+.ill-conn .d2 .a,.ill-conn .d2 .b,.ill-conn .d2 .cb{animation-delay:.7s}
+@keyframes ca{0%,35%{opacity:1}45%,90%{opacity:0}100%{opacity:1}}
+@keyframes cb{0%,35%{opacity:0}45%,90%{opacity:1}100%{opacity:0}}
+@keyframes cbg{0%,35%{background:#1ed760;transform:none}39%{transform:scale(.88)}45%,90%{background:rgba(30,215,96,.16);transform:none}100%{background:#1ed760}}
+.ill-dj{position:relative;width:160px;height:160px;display:grid;place-items:center}
+.ill-dj .core{width:86px;height:86px;border-radius:50%;background:#1ed760;color:#06260f;display:grid;place-items:center;font-size:38px;box-shadow:0 18px 40px -12px #1ed760;animation:djp 2.4s infinite;position:relative}
+.ill-dj .ring{position:absolute;inset:37px;border-radius:50%;border:2px solid #1ed760;animation:djr 2.4s infinite}.ill-dj .r2{animation-delay:1.2s}
+.ill-dj .tag{position:absolute;top:18px;right:4px;background:var(--gold);color:#2b1507;font-weight:700;font-size:12px;letter-spacing:.14em;padding:4px 11px;border-radius:99px;animation:hop 2.4s infinite}
+@keyframes djp{0%,100%{transform:scale(1)}8%{transform:scale(.9)}18%{transform:scale(1.05)}28%{transform:scale(1)}}
+@keyframes djr{0%{transform:scale(.9);opacity:.9}100%{transform:scale(1.9);opacity:0}}
+.ill-sync{display:flex;align-items:center;gap:10px}
+.ill-sync .ph{width:80px;height:136px;border-radius:16px;border:2px solid rgba(251,241,228,.3);background:#140308;padding:10px 8px;display:flex;flex-direction:column;gap:9px;align-items:center;box-shadow:0 18px 30px -16px #000}
+.ill-sync .art{width:100%;aspect-ratio:1;border-radius:8px;background:linear-gradient(135deg,#1ed760,#0b5e2d);display:flex;align-items:flex-end;justify-content:center;gap:3px;padding:9px}
+.ill-sync .art i{width:5px;border-radius:2px;background:#fff;height:30%;animation:eq .7s ease-in-out infinite alternate}
+.ill-sync .art i:nth-child(2){animation-delay:-.3s}.ill-sync .art i:nth-child(3){animation-delay:-.5s;animation-duration:.9s}.ill-sync .art i:nth-child(4){animation-delay:-.1s;animation-duration:.6s}
+.ill-sync .bar{width:100%;height:3px;border-radius:2px;background:rgba(255,255,255,.15);overflow:hidden}.ill-sync .bar i{display:block;height:100%;background:#1ed760;animation:prog 5s linear infinite}
+@keyframes prog{from{width:0}to{width:100%}}
+.ill-sync .pc{display:flex;gap:6px;font-size:12px;color:var(--ink);align-items:center}.ill-sync .pc .fill{font-size:15px}
+.ill-sync .lnk{color:#1ed760;font-size:22px;width:44px;height:24px;position:relative;border-bottom:2px dashed rgba(30,215,96,.45)}
+.ill-sync .lnk .i{position:absolute;left:11px;top:-6px;animation:hopx 1.6s infinite}
+@keyframes hopx{0%{transform:translateX(-18px);opacity:0}40%,60%{opacity:1}100%{transform:translateX(18px);opacity:0}}
+.sprow{display:flex;align-items:center;gap:12px;padding:12px 2px;border-bottom:1px solid var(--line);font-size:14.5px}.sprow .t{flex:1;min-width:0}.sprow small{display:block;color:var(--mut);font-size:12.5px}
+.spbtn{padding:9px 14px;border-radius:99px;font-weight:700;font-size:13px;background:#1ed760;color:#06260f;white-space:nowrap}.spbtn.line{background:none;border:1px solid var(--line);color:var(--mut);font-weight:500}
+.npc{display:flex;gap:14px;align-items:center;padding:14px;border-radius:20px;background:linear-gradient(135deg,rgba(30,215,96,.16),rgba(30,215,96,.03));border:1px solid rgba(30,215,96,.35);margin:14px 0 6px}
+.npc img,.npc .ph{width:76px;height:76px;border-radius:12px;object-fit:cover;flex:none;background:#0004;display:grid;place-items:center;font-size:28px}.npc .t{flex:1;min-width:0}.npc b{display:block;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.npc small{color:var(--mut);display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sperr{font-size:13px;color:#ffb4bf;background:rgba(224,49,75,.14);border:1px solid rgba(224,49,75,.35);border-radius:12px;padding:9px 12px;margin:8px 0}
+.sres{display:flex;align-items:center;gap:12px;width:100%;text-align:left;padding:8px 2px;border-bottom:1px solid var(--line)}.sres img{width:44px;height:44px;border-radius:8px;object-fit:cover;flex:none}.sres .t{flex:1;min-width:0}.sres b{display:block;font-weight:500;font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.sres small{color:var(--mut);font-size:12px;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.disc img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border-radius:14px}.disc{position:relative}
+.spcta{display:flex;align-items:center;gap:12px;width:100%;padding:13px 14px;border-radius:16px;background:rgba(30,215,96,.12);border:1px solid rgba(30,215,96,.35);text-align:left;margin:12px 0 4px;font-size:14px}.spcta span{font-size:22px}.spcta small{display:block;color:var(--mut);font-size:12px}
+.upl{display:flex;gap:8px;margin:12px 0 0}.upl button{flex:1;height:44px;border-radius:14px;border:1px dashed rgba(229,192,123,.5);color:var(--gold);font-size:13.5px;font-weight:500}
+.tr .del{margin-left:auto;color:var(--mut);font-size:14px;padding:6px 8px}
+.steps{counter-reset:s;padding:0;list-style:none}.steps li{counter-increment:s;position:relative;padding-left:36px;margin-bottom:14px;color:#e9d9cf;font-size:14.5px}.steps li::before{content:counter(s);position:absolute;left:0;top:-1px;width:24px;height:24px;border-radius:50%;background:var(--gold);color:#2b1507;font-weight:700;font-size:13px;display:grid;place-items:center}
+.ill-spot{width:100px;height:100px;border-radius:50%;display:grid;place-items:center;font-size:100px;box-shadow:0 0 0 0 rgba(30,215,96,.5);animation:spp 1.8s infinite}@keyframes spp{70%{box-shadow:0 0 0 26px rgba(30,215,96,0)}100%{box-shadow:0 0 0 0 rgba(30,215,96,0)}}
+.ill-love{font-size:56px;position:relative;width:200px;height:120px}.ill-love span{position:absolute;bottom:0;animation:floaty 2.4s infinite}.ill-love span:nth-child(2){left:40%;animation-delay:.4s}.ill-love span:nth-child(3){left:75%;animation-delay:.8s}.ill-love span:nth-child(1){left:5%}
+@keyframes floaty{0%{transform:translateY(20px);opacity:0}30%{opacity:1}100%{transform:translateY(-80px);opacity:0}}
 @font-face{font-family:Poppins;font-weight:400;src:url(/fonts/Poppins-Regular.woff) format("woff");font-display:swap}
 @font-face{font-family:Poppins;font-weight:500;src:url(/fonts/Poppins-Medium.woff) format("woff");font-display:swap}
 @font-face{font-family:Poppins;font-weight:700;src:url(/fonts/Poppins-Bold.woff) format("woff");font-display:swap}
 @media (prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;animation-iteration-count:1!important}}
 </style></head>
-<body><canvas id="bg"></canvas><main id="app"></main><div id="dock"></div><div id="layer"></div><div id="toast"></div>
-<audio id="au" preload="metadata" playsinline></audio>
+<body><canvas id="bg"></canvas><div id="amb" aria-hidden="true"></div><main id="app"></main><div id="dock"></div><div id="tray"></div><div id="vb"></div><div id="layer"></div><div id="toast"></div>
+<audio id="au" preload="metadata" playsinline></audio><input type="file" id="upf" accept="audio/*,.mp3,.m4a,.aac,.wav" hidden>
 <script>
+const ICONS={"arrow-right":"<path d=\"M5 12h14\"/><path d=\"m12 5 7 7-7 7\"/>","audio-lines":"<path d=\"M2 10v3\"/><path d=\"M6 6v11\"/><path d=\"M10 3v18\"/><path d=\"M14 8v7\"/><path d=\"M18 5v13\"/><path d=\"M22 10v3\"/>","bell-ring":"<path d=\"M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9\"/><path d=\"M10.3 21a1.94 1.94 0 0 0 3.4 0\"/><path d=\"M4 2C2.8 3.7 2 5.7 2 8\"/><path d=\"M22 8c0-2.3-.8-4.3-2-6\"/>","bird":"<path d=\"M16 7h.01\"/><path d=\"M3.4 18H12a8 8 0 0 0 8-8V7a4 4 0 0 0-7.28-2.3L2 20\"/><path d=\"m20 7 2 .5-2 .5\"/><path d=\"M10 18v3\"/><path d=\"M14 17.75V21\"/><path d=\"M7 18a6 6 0 0 0 3.84-10.61\"/>","book-open":"<path d=\"M12 7v14\"/><path d=\"M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z\"/>","brain":"<path d=\"M12 5a3 3 0 1 0-5.997.125 4 4 0 0 0-2.526 5.77 4 4 0 0 0 .556 6.588A4 4 0 1 0 12 18Z\"/><path d=\"M12 5a3 3 0 1 1 5.997.125 4 4 0 0 1 2.526 5.77 4 4 0 0 1-.556 6.588A4 4 0 1 1 12 18Z\"/><path d=\"M15 13a4.5 4.5 0 0 1-3-4 4.5 4.5 0 0 1-3 4\"/><path d=\"M17.599 6.5a3 3 0 0 0 .399-1.375\"/><path d=\"M6.003 5.125A3 3 0 0 0 6.401 6.5\"/><path d=\"M3.477 10.896a4 4 0 0 1 .585-.396\"/><path d=\"M19.938 10.5a4 4 0 0 1 .585.396\"/><path d=\"M6 18a4 4 0 0 1-1.967-.516\"/><path d=\"M19.967 17.484A4 4 0 0 1 18 18\"/>","chart-column":"<path d=\"M3 3v16a2 2 0 0 0 2 2h16\"/><path d=\"M18 17V9\"/><path d=\"M13 17V5\"/><path d=\"M8 17v-3\"/>","check":"<path d=\"M20 6 9 17l-5-5\"/>","chef-hat":"<path d=\"M17 21a1 1 0 0 0 1-1v-5.35c0-.457.316-.844.727-1.041a4 4 0 0 0-2.134-7.589 5 5 0 0 0-9.186 0 4 4 0 0 0-2.134 7.588c.411.198.727.585.727 1.041V20a1 1 0 0 0 1 1Z\"/><path d=\"M6 17h12\"/>","chevron-right":"<path d=\"m9 18 6-6-6-6\"/>","circle-dot":"<circle cx=\"12\" cy=\"12\" r=\"10\"/><circle cx=\"12\" cy=\"12\" r=\"1\"/>","circle-help":"<circle cx=\"12\" cy=\"12\" r=\"10\"/><path d=\"M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3\"/><path d=\"M12 17h.01\"/>","clapperboard":"<path d=\"M20.2 6 3 11l-.9-2.4c-.3-1.1.3-2.2 1.3-2.5l13.5-4c1.1-.3 2.2.3 2.5 1.3Z\"/><path d=\"m6.2 5.3 3.1 3.9\"/><path d=\"m12.4 3.4 3.1 4\"/><path d=\"M3 11h18v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2Z\"/>","coffee":"<path d=\"M10 2v2\"/><path d=\"M14 2v2\"/><path d=\"M16 8a1 1 0 0 1 1 1v8a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4V9a1 1 0 0 1 1-1h14a4 4 0 1 1 0 8h-1\"/><path d=\"M6 2v2\"/>","cup-soda":"<path d=\"m6 8 1.75 12.28a2 2 0 0 0 2 1.72h4.54a2 2 0 0 0 2-1.72L18 8\"/><path d=\"M5 8h14\"/><path d=\"M7 15a6.47 6.47 0 0 1 5 0 6.47 6.47 0 0 0 5 0\"/><path d=\"m12 8 1-6h2\"/>","delete":"<path d=\"M10 5a2 2 0 0 0-1.344.519l-6.328 5.74a1 1 0 0 0 0 1.481l6.328 5.741A2 2 0 0 0 10 19h10a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2z\"/><path d=\"m12 9 6 6\"/><path d=\"m18 9-6 6\"/>","dices":"<rect width=\"12\" height=\"12\" x=\"2\" y=\"10\" rx=\"2\" ry=\"2\"/><path d=\"m17.92 14 3.5-3.5a2.24 2.24 0 0 0 0-3l-5-4.92a2.24 2.24 0 0 0-3 0L10 6\"/><path d=\"M6 18h.01\"/><path d=\"M10 14h.01\"/><path d=\"M15 6h.01\"/><path d=\"M18 9h.01\"/>","disc-3":"<circle cx=\"12\" cy=\"12\" r=\"10\"/><path d=\"M6 12c0-1.7.7-3.2 1.8-4.2\"/><circle cx=\"12\" cy=\"12\" r=\"2\"/><path d=\"M18 12c0 1.7-.7 3.2-1.8 4.2\"/>","door-open":"<path d=\"M13 4h3a2 2 0 0 1 2 2v14\"/><path d=\"M2 20h3\"/><path d=\"M13 20h9\"/><path d=\"M10 12v.01\"/><path d=\"M13 4.562v16.157a1 1 0 0 1-1.242.97L5 20V5.562a2 2 0 0 1 1.515-1.94l4-1A2 2 0 0 1 13 4.561Z\"/>","ellipsis-vertical":"<circle cx=\"12\" cy=\"12\" r=\"1\"/><circle cx=\"12\" cy=\"5\" r=\"1\"/><circle cx=\"12\" cy=\"19\" r=\"1\"/>","ellipsis":"<circle cx=\"12\" cy=\"12\" r=\"1\"/><circle cx=\"19\" cy=\"12\" r=\"1\"/><circle cx=\"5\" cy=\"12\" r=\"1\"/>","eye-off":"<path d=\"M10.733 5.076a10.744 10.744 0 0 1 11.205 6.575 1 1 0 0 1 0 .696 10.747 10.747 0 0 1-1.444 2.49\"/><path d=\"M14.084 14.158a3 3 0 0 1-4.242-4.242\"/><path d=\"M17.479 17.499a10.75 10.75 0 0 1-15.417-5.151 1 1 0 0 1 0-.696 10.75 10.75 0 0 1 4.446-5.143\"/><path d=\"m2 2 20 20\"/>","eye":"<path d=\"M2.062 12.348a1 1 0 0 1 0-.696 10.75 10.75 0 0 1 19.876 0 1 1 0 0 1 0 .696 10.75 10.75 0 0 1-19.876 0\"/><circle cx=\"12\" cy=\"12\" r=\"3\"/>","flame":"<path d=\"M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.072-2.143-.224-4.054 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.153.433-2.294 1-3a2.5 2.5 0 0 0 2.5 2.5z\"/>","hand-coins":"<path d=\"M11 15h2a2 2 0 1 0 0-4h-3c-.6 0-1.1.2-1.4.6L3 17\"/><path d=\"m7 21 1.6-1.4c.3-.4.8-.6 1.4-.6h4c1.1 0 2.1-.4 2.8-1.2l4.6-4.4a2 2 0 0 0-2.75-2.91l-4.2 3.9\"/><path d=\"m2 16 6 6\"/><circle cx=\"16\" cy=\"9\" r=\"2.9\"/><circle cx=\"6\" cy=\"5\" r=\"3\"/>","hand":"<path d=\"M18 11V6a2 2 0 0 0-2-2a2 2 0 0 0-2 2\"/><path d=\"M14 10V4a2 2 0 0 0-2-2a2 2 0 0 0-2 2v2\"/><path d=\"M10 10.5V6a2 2 0 0 0-2-2a2 2 0 0 0-2 2v8\"/><path d=\"M18 8a2 2 0 1 1 4 0v6a8 8 0 0 1-8 8h-2c-2.8 0-4.5-.86-5.99-2.34l-3.6-3.6a2 2 0 0 1 2.83-2.82L7 15\"/>","handshake":"<path d=\"m11 17 2 2a1 1 0 1 0 3-3\"/><path d=\"m14 14 2.5 2.5a1 1 0 1 0 3-3l-3.88-3.88a3 3 0 0 0-4.24 0l-.88.88a1 1 0 1 1-3-3l2.81-2.81a5.79 5.79 0 0 1 7.06-.87l.47.28a2 2 0 0 0 1.42.25L21 4\"/><path d=\"m21 3 1 11h-2\"/><path d=\"M3 3 2 14l6.5 6.5a1 1 0 1 0 3-3\"/><path d=\"M3 4h8\"/>","hash":"<line x1=\"4\" x2=\"20\" y1=\"9\" y2=\"9\"/><line x1=\"4\" x2=\"20\" y1=\"15\" y2=\"15\"/><line x1=\"10\" x2=\"8\" y1=\"3\" y2=\"21\"/><line x1=\"16\" x2=\"14\" y1=\"3\" y2=\"21\"/>","headphones":"<path d=\"M3 14h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-7a9 9 0 0 1 18 0v7a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3\"/>","heart-handshake":"<path d=\"M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z\"/><path d=\"M12 5 9.04 7.96a2.17 2.17 0 0 0 0 3.08c.82.82 2.13.85 3 .07l2.07-1.9a2.82 2.82 0 0 1 3.79 0l2.96 2.66\"/><path d=\"m18 15-2-2\"/><path d=\"m15 18-2-2\"/>","heart":"<path d=\"M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z\"/>","lightbulb":"<path d=\"M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5\"/><path d=\"M9 18h6\"/><path d=\"M10 22h4\"/>","link":"<path d=\"M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71\"/><path d=\"M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71\"/>","lock-keyhole":"<circle cx=\"12\" cy=\"16\" r=\"1\"/><rect x=\"3\" y=\"10\" width=\"18\" height=\"12\" rx=\"2\"/><path d=\"M7 10V7a5 5 0 0 1 10 0v3\"/>","log-out":"<path d=\"M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4\"/><polyline points=\"16 17 21 12 16 7\"/><line x1=\"21\" x2=\"9\" y1=\"12\" y2=\"12\"/>","medal":"<path d=\"M7.21 15 2.66 7.14a2 2 0 0 1 .13-2.2L4.4 2.8A2 2 0 0 1 6 2h12a2 2 0 0 1 1.6.8l1.6 2.14a2 2 0 0 1 .14 2.2L16.79 15\"/><path d=\"M11 12 5.12 2.2\"/><path d=\"m13 12 5.88-9.8\"/><path d=\"M8 7h8\"/><circle cx=\"12\" cy=\"17\" r=\"5\"/><path d=\"M12 18v-2h-.5\"/>","message-circle-question":"<path d=\"M7.9 20A9 9 0 1 0 4 16.1L2 22Z\"/><path d=\"M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3\"/><path d=\"M12 17h.01\"/>","message-circle":"<path d=\"M7.9 20A9 9 0 1 0 4 16.1L2 22Z\"/>","mic-vocal":"<path d=\"m11 7.601-5.994 8.19a1 1 0 0 0 .1 1.298l.817.818a1 1 0 0 0 1.314.087L15.09 12\"/><path d=\"M16.5 21.174C15.5 20.5 14.372 20 13 20c-2.058 0-3.928 2.356-6 2-2.072-.356-2.775-3.369-1.5-4.5\"/><circle cx=\"16\" cy=\"7\" r=\"5\"/>","mic":"<path d=\"M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z\"/><path d=\"M19 10v2a7 7 0 0 1-14 0v-2\"/><line x1=\"12\" x2=\"12\" y1=\"19\" y2=\"22\"/>","music-2":"<circle cx=\"8\" cy=\"18\" r=\"4\"/><path d=\"M12 18V2l7 4\"/>","music":"<path d=\"M9 18V5l12-2v13\"/><circle cx=\"6\" cy=\"18\" r=\"3\"/><circle cx=\"18\" cy=\"16\" r=\"3\"/>","notebook-pen":"<path d=\"M13.4 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-7.4\"/><path d=\"M2 6h4\"/><path d=\"M2 10h4\"/><path d=\"M2 14h4\"/><path d=\"M2 18h4\"/><path d=\"M21.378 5.626a1 1 0 1 0-3.004-3.004l-5.01 5.012a2 2 0 0 0-.506.854l-.837 2.87a.5.5 0 0 0 .62.62l2.87-.837a2 2 0 0 0 .854-.506z\"/>","party-popper":"<path d=\"M5.8 11.3 2 22l10.7-3.79\"/><path d=\"M4 3h.01\"/><path d=\"M22 8h.01\"/><path d=\"M15 2h.01\"/><path d=\"M22 20h.01\"/><path d=\"m22 2-2.24.75a2.9 2.9 0 0 0-1.96 3.12c.1.86-.57 1.63-1.45 1.63h-.38c-.86 0-1.6.6-1.76 1.44L14 10\"/><path d=\"m22 13-.82-.33c-.86-.34-1.82.2-1.98 1.11c-.11.7-.72 1.22-1.43 1.22H17\"/><path d=\"m11 2 .33.82c.34.86-.2 1.82-1.11 1.98C9.52 4.9 9 5.52 9 6.23V7\"/><path d=\"M11 13c1.93 1.93 2.83 4.17 2 5-.83.83-3.07-.07-5-2-1.93-1.93-2.83-4.17-2-5 .83-.83 3.07.07 5 2Z\"/>","pause":"<rect x=\"14\" y=\"4\" width=\"4\" height=\"16\" rx=\"1\"/><rect x=\"6\" y=\"4\" width=\"4\" height=\"16\" rx=\"1\"/>","play":"<polygon points=\"6 3 20 12 6 21 6 3\"/>","plus":"<path d=\"M5 12h14\"/><path d=\"M12 5v14\"/>","radio":"<path d=\"M4.9 19.1C1 15.2 1 8.8 4.9 4.9\"/><path d=\"M7.8 16.2c-2.3-2.3-2.3-6.1 0-8.5\"/><circle cx=\"12\" cy=\"12\" r=\"2\"/><path d=\"M16.2 7.8c2.3 2.3 2.3 6.1 0 8.5\"/><path d=\"M19.1 4.9C23 8.8 23 15.1 19.1 19\"/>","share":"<path d=\"M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8\"/><polyline points=\"16 6 12 2 8 6\"/><line x1=\"12\" x2=\"12\" y1=\"2\" y2=\"15\"/>","skip-back":"<polygon points=\"19 20 9 12 19 4 19 20\"/><line x1=\"5\" x2=\"5\" y1=\"19\" y2=\"5\"/>","skip-forward":"<polygon points=\"5 4 15 12 5 20 5 4\"/><line x1=\"19\" x2=\"19\" y1=\"5\" y2=\"19\"/>","smartphone":"<rect width=\"14\" height=\"20\" x=\"5\" y=\"2\" rx=\"2\" ry=\"2\"/><path d=\"M12 18h.01\"/>","smile":"<circle cx=\"12\" cy=\"12\" r=\"10\"/><path d=\"M8 14s1.5 2 4 2 4-2 4-2\"/><line x1=\"9\" x2=\"9.01\" y1=\"9\" y2=\"9\"/><line x1=\"15\" x2=\"15.01\" y1=\"9\" y2=\"9\"/>","sparkles":"<path d=\"M9.937 15.5A2 2 0 0 0 8.5 14.063l-6.135-1.582a.5.5 0 0 1 0-.962L8.5 9.936A2 2 0 0 0 9.937 8.5l1.582-6.135a.5.5 0 0 1 .963 0L14.063 8.5A2 2 0 0 0 15.5 9.937l6.135 1.581a.5.5 0 0 1 0 .964L15.5 14.063a2 2 0 0 0-1.437 1.437l-1.582 6.135a.5.5 0 0 1-.963 0z\"/><path d=\"M20 3v4\"/><path d=\"M22 5h-4\"/><path d=\"M4 17v2\"/><path d=\"M5 18H3\"/>","split":"<path d=\"M16 3h5v5\"/><path d=\"M8 3H3v5\"/><path d=\"M12 22v-8.3a4 4 0 0 0-1.172-2.872L3 3\"/><path d=\"m15 9 6-6\"/>","square":"<rect width=\"18\" height=\"18\" x=\"3\" y=\"3\" rx=\"2\"/>","timer":"<line x1=\"10\" x2=\"14\" y1=\"2\" y2=\"2\"/><line x1=\"12\" x2=\"15\" y1=\"14\" y2=\"11\"/><circle cx=\"12\" cy=\"14\" r=\"8\"/>","trash-2":"<path d=\"M3 6h18\"/><path d=\"M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6\"/><path d=\"M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2\"/><line x1=\"10\" x2=\"10\" y1=\"11\" y2=\"17\"/><line x1=\"14\" x2=\"14\" y1=\"11\" y2=\"17\"/>","trophy":"<path d=\"M6 9H4.5a2.5 2.5 0 0 1 0-5H6\"/><path d=\"M18 9h1.5a2.5 2.5 0 0 0 0-5H18\"/><path d=\"M4 22h16\"/><path d=\"M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22\"/><path d=\"M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22\"/><path d=\"M18 2H6v7a6 6 0 0 0 12 0V2Z\"/>","undo-2":"<path d=\"M9 14 4 9l5-5\"/><path d=\"M4 9h10.5a5.5 5.5 0 0 1 5.5 5.5a5.5 5.5 0 0 1-5.5 5.5H11\"/>","user-x":"<path d=\"M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2\"/><circle cx=\"9\" cy=\"7\" r=\"4\"/><line x1=\"17\" x2=\"22\" y1=\"8\" y2=\"13\"/><line x1=\"22\" x2=\"17\" y1=\"8\" y2=\"13\"/>","user":"<path d=\"M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2\"/><circle cx=\"12\" cy=\"7\" r=\"4\"/>","vibrate":"<path d=\"m2 8 2 2-2 2 2 2-2 2\"/><path d=\"m22 8-2 2 2 2-2 2 2 2\"/><rect width=\"8\" height=\"14\" x=\"8\" y=\"5\" rx=\"1\"/>","volume-2":"<path d=\"M11 4.702a.705.705 0 0 0-1.203-.498L6.413 7.587A1.4 1.4 0 0 1 5.416 8H3a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h2.416a1.4 1.4 0 0 1 .997.413l3.383 3.384A.705.705 0 0 0 11 19.298z\"/><path d=\"M16 9a5 5 0 0 1 0 6\"/><path d=\"M19.364 18.364a9 9 0 0 0 0-12.728\"/>","volume-x":"<path d=\"M11 4.702a.705.705 0 0 0-1.203-.498L6.413 7.587A1.4 1.4 0 0 1 5.416 8H3a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h2.416a1.4 1.4 0 0 1 .997.413l3.383 3.384A.705.705 0 0 0 11 19.298z\"/><line x1=\"22\" x2=\"16\" y1=\"9\" y2=\"15\"/><line x1=\"16\" x2=\"22\" y1=\"9\" y2=\"15\"/>","x":"<path d=\"M18 6 6 18\"/><path d=\"m6 6 12 12\"/>","zap":"<path d=\"M4 14a1 1 0 0 1-.78-1.63l9.9-10.2a.5.5 0 0 1 .86.46l-1.92 6.02A1 1 0 0 0 13 10h7a1 1 0 0 1 .78 1.63l-9.9 10.2a.5.5 0 0 1-.86-.46l1.92-6.02A1 1 0 0 0 11 14z\"/>"};
+const SPOTIFY_PATH="M12 0C5.4 0 0 5.4 0 12s5.4 12 12 12 12-5.4 12-12S18.66 0 12 0zm5.521 17.34c-.24.359-.66.48-1.021.24-2.82-1.74-6.36-2.101-10.561-1.141-.418.122-.779-.179-.899-.539-.12-.421.18-.78.54-.9 4.56-1.021 8.52-.6 11.64 1.32.42.18.479.659.301 1.02zm1.44-3.3c-.301.42-.841.6-1.262.3-3.239-1.98-8.159-2.58-11.939-1.38-.479.12-1.02-.12-1.14-.6-.12-.48.12-1.021.6-1.141C9.6 9.9 15 10.561 18.72 12.84c.361.181.54.78.241 1.2zm.12-3.36C15.24 8.4 8.82 8.16 5.16 9.301c-.6.179-1.2-.181-1.38-.721-.18-.601.18-1.2.72-1.381 4.26-1.26 11.28-1.02 15.721 1.621.539.3.719 1.02.419 1.56-.299.421-1.02.599-1.559.3z";
+ICONS["send-horizontal"]='<path d="M3.714 3.048a.498.498 0 0 0-.683.627l2.843 7.627a2 2 0 0 1 0 1.396l-2.842 7.627a.498.498 0 0 0 .682.627l18-8.5a.5.5 0 0 0 0-.904z"/><path d="M6 12h16"/>';
+const ic=(n,c="")=>`<svg class="i${c?" "+c:""}" viewBox="0 0 24 24" aria-hidden="true">${ICONS[n]||""}</svg>`;
+const spLogo=(c="")=>`<svg class="i sp${c?" "+c:""}" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10.5" fill="#000"/><path fill="#1ed760" d="${SPOTIFY_PATH}"/></svg>`;
+const SP_T0=Date.now();
+// Floating things: stable pseudo-random layout; negative delays keep them gliding smoothly across redraws.
+function floaters(n,pick,C,o0,o1,d0,d1,s0,s1,seed=0){const now=(Date.now()-SP_T0)/1000;let h="";
+  for(let k=0;k<n;k++){const r=q=>{const v=Math.sin((k+seed*31)*12.9898+q*78.233)*43758.5453;return v-Math.floor(v)};
+    const size=s0+Math.round(r(1)*(s1-s0)),dur=d0+r(2)*(d1-d0),del=-((now+r(4)*dur)%dur);
+    h+=`<span style="left:${(r(3)*94).toFixed(1)}%;font-size:${size}px;color:${C[k%C.length]};--o:${(o0+r(5)*(o1-o0)).toFixed(2)};--dx:${Math.round(r(6)*90-45)}px;--r0:${Math.round(r(7)*40-20)}deg;--r1:${Math.round(r(8)*140-70)}deg;animation-duration:${dur.toFixed(1)}s;animation-delay:${del.toFixed(2)}s">${pick(k,r)}</span>`}
+  return h}
+const fbub=k=>`<span class="fbub${k%2?" r":""}"><i></i><i></i><i></i></span>`;
+function spNotes(){return `<div class="spfx" aria-hidden="true">${floaters(18,k=>k%5===4?(k%10===4?"♪":"♫"):ic(k%2?"music-2":"music"),["#1ed760","#e5c07b","#fbf1e4","#1ed760"],.12,.36,8,18,14,60)}</div>`}
+function chatFx(){return `<div class="spfx" aria-hidden="true">${floaters(16,(k,r)=>{const w=r(9);return w<.5?fbub(k):w<.75?ic("message-circle"):w<.9?ic("heart","fill"):ic("mic")},["#e0314b","#e5c07b","#fbf1e4"],.07,.2,9,20,14,46,3)}</div>`}
+function ambient(){const I=["heart","music","sparkles","circle-dot","lock-keyhole","dices","headphones","flame","music-2","trophy","message-circle","hash"];
+  const el=document.getElementById("amb");if(el)el.innerHTML=floaters(22,(k,r)=>r(9)<.28?fbub(k):ic(I[k%I.length],I[k%I.length]==="heart"?"fill":""),["#e5c07b","#e0314b","#fbf1e4","#ff8796"],.05,.15,20,38,16,58,7)}
 const $=s=>document.querySelector(s),app=$("#app"),layer=$("#layer"),dockEl=$("#dock"),au=$("#au");
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const LS={get:(k,d)=>{try{return JSON.parse(localStorage.getItem(k))??d}catch(e){return d}},set:(k,v)=>{try{v==null?localStorage.removeItem(k):localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
 const AVATARS=["😎","🦁","🐼","🦊","🐯","🐸","🦄","🐙","🌸","🔥","💎","👑","🍓","🎧","🌙","🐻","🐰","🦋","🍒","⚡"];
+const AVIMG={"😎":"sunglasses","🦁":"lion","🐼":"panda","🦊":"fox","🐯":"tiger","🐸":"frog","🦄":"unicorn","🐙":"octopus","🌸":"blossom","🔥":"fire","💎":"gem","👑":"crown","🍓":"strawberry","🎧":"headphone","🌙":"moon","🐻":"bear","🐰":"rabbit","🦋":"butterfly","🍒":"cherries","⚡":"bolt","🙂":"smile"};
+const avImg=(e,c="")=>AVIMG[e]?`<img class="a3d${c?" "+c:""}" src="/avatars/${AVIMG[e]}.png" alt="" draggable="false">`:esc(e);
+let lastQ="",todDraft="",todKey="";
+const q3d=(inner,key)=>{const fl=key!==lastQ;if(fl)lastQ=key;return `<div class="qstack${fl?" flip":""}">${inner}</div>`};
 let lastC4t=[],lastSc="",lastTurn="",lastFin=false,S=LS.get("ch",null),G=null,es=null,entry="",pop=-1,conn=true,sig="",lastScore=null,reveal=false,lastC4=[],seenG=0,muted=LS.get("ch_mute",false);
 let myAv=LS.get("ch_av",AVATARS[0]),showPin=true,gtab="mine",npOpen=false,np={k:"",m:{}},modal=null,resumeList=[],lastBet="",skew=0;
 const PN=i=>G.players[i]?esc(G.players[i].name):"…";
-const av=(i,x="")=>`<span class="av p${i}${x}${G.players[i]&&!G.players[i].online?" off":""}">${esc((G.players[i]||{}).avatar||"🙂")}</span>`;
+const av=(i,x="")=>`<span class="av p${i}${x}${G.players[i]&&!G.players[i].online?" off":""}">${avImg((G.players[i]||{}).avatar||"🙂")}</span>`;
 const who=i=>i===G.idx?"You":PN(i);
 const partner=()=>G&&G.players[1-G.idx];
 
 // ---------- sound
 const AC=window.AudioContext||window.webkitAudioContext;let ac,srcNode,an,mgain,freq=new Uint8Array(256),wave=new Uint8Array(512);
-function ctx(){try{ac=ac||new AC();if(ac.state==="suspended")ac.resume()}catch(e){}return ac}
+try{if(navigator.audioSession)navigator.audioSession.type="playback"}catch(e){} // iOS 16.4+: play even with the silent switch on
+function ctx(){try{if(!ac){ac=new AC();ac.onstatechange=onAcState}if(ac.state!=="running"&&ac.state!=="closed")ac.resume().then(()=>{wire();onAcState()}).catch(()=>{})}catch(e){}return ac}
+let unlocked=false;
+function unlock(){ // must run inside a real tap (touchend/click) for iOS
+  ctx();if(!ac)return;
+  if(!unlocked){try{const b=ac.createBuffer(1,1,22050),n=ac.createBufferSource();n.buffer=b;n.connect(ac.destination);n.start(0);unlocked=true}catch(e){}}
+  wire();
+}
+function onAcState(){ // context died (call, lock screen, background) while music routed through it → ask for a tap instead of playing silence
+  if(srcNode&&ac&&ac.state!=="running"&&!au.paused){needTap=true;dock()}
+  else if(ac&&ac.state==="running"&&needTap&&!au.paused){needTap=false;dock()}
+}
 function tone(f,d=.09,t=0,v=.05,type="sine",det=0){if(muted)return;try{ctx();const s=ac.currentTime+t,g=ac.createGain(),fl=ac.createBiquadFilter();fl.type="lowpass";fl.frequency.value=4200;g.gain.setValueAtTime(0,s);g.gain.linearRampToValueAtTime(v,s+.012);g.gain.exponentialRampToValueAtTime(.0001,s+d);g.connect(fl);fl.connect(ac.destination);
   for(const dt of det?[-det,det]:[0]){const o=ac.createOscillator();o.type=type;o.frequency.value=f;o.detune.value=dt;o.connect(g);o.start(s);o.stop(s+d+.02)}}catch(e){}}
 const sfx={
@@ -262,7 +486,7 @@ const sfx={
 };
 const buzz=n=>navigator.vibrate&&navigator.vibrate(n);
 function confetti(){const C=["#e0314b","#e5c07b","#ff8796","#fbe7b8","#fff"];for(let i=0;i<70;i++){const d=document.createElement("i");d.className="cf";d.style.left=Math.random()*100+"vw";d.style.background=C[i%C.length];d.style.setProperty("--x",(Math.random()*200-100)+"px");d.style.setProperty("--r",(Math.random()*900-450)+"deg");d.style.animationDuration=(1.6+Math.random()*1.6)+"s";d.style.animationDelay=Math.random()*.4+"s";document.body.appendChild(d);setTimeout(()=>d.remove(),3800)}}
-function toast(t){const e=$("#toast");e.textContent=t;e.classList.add("on");clearTimeout(toast.t);toast.t=setTimeout(()=>e.classList.remove("on"),2800)}
+function toast(t,i){const e=$("#toast");e.textContent=t;if(i)e.insertAdjacentHTML("afterbegin",ic(i));e.classList.add("on");clearTimeout(toast.t);toast.t=setTimeout(()=>e.classList.remove("on"),2800)}
 function shake(){const s=$(".slots");if(s){s.classList.remove("shake");void s.offsetWidth;s.classList.add("shake")}buzz([30,40,30]);sfx.err()}
 
 // ---------- network
@@ -280,16 +504,18 @@ function connect(){
     const s=G.game+"|"+(G.st&&G.st.phase)+"|"+(G.st&&G.st.turn);if(s!==sig){sig=s;entry=""}
     if(!p||p.game!==G.game||p.round!==G.round){lastC4=[];lastC4t=[];seenG=0}
     if(p&&G.st&&G.st.turn===G.idx&&(!p.st||p.st.turn!==G.idx)&&p.game===G.game&&G.st.winner==null){buzz(60);sfx.turn()}
-    if(p&&p.players.length<2&&G.players.length===2){sfx.join();toast((partner()||{}).name+" joined 🎉")}
+    if(p&&p.players.length<2&&G.players.length===2){sfx.join();toast((partner()||{}).name+" joined","party-popper")}
     if(p&&p.players.length===2&&G.players.length<2)toast("Your partner left the room.");
     const bk=G.bet?G.bet.id+G.bet.status:"";if(bk!==lastBet){lastBet=bk;const b=G.bet;
-      if(b&&b.status==="pending"&&!b.mine){sfx.bet();buzz([40,60,40]);toast(b.byName+" placed a bet 💞")}
-      else if(b&&b.status==="on"&&b.mine){sfx.bet();toast("Bet accepted 🔥")}
+      if(b&&b.status==="pending"&&!b.mine){sfx.bet();buzz([40,60,40]);toast(b.byName+" placed a bet","heart")}
+      else if(b&&b.status==="on"&&b.mine){sfx.bet();toast("Bet accepted","flame")}
       else if(b&&b.status==="declined"&&b.mine)toast(partner().name+" passed on the bet.")}
-    render();syncMusic();if(modal&&modal.k==="menu")drawM()};
+    afterUpdate(p);render();syncMusic();if(modal&&modal.k==="menu")drawM()};
+  es.addEventListener("fx",e=>{try{onFx(JSON.parse(e.data))}catch(_){}});
   es.addEventListener("kicked",()=>endSession("The host removed you from the room."));
   es.addEventListener("left",()=>endSession("You left the room."));
-  es.onerror=()=>{if(es&&es.readyState===2){endSession("That room has closed.")}else{conn=false;render()}};
+  // A closed stream can mean the room is gone, or just a reload/flaky network: retry once before giving up the seat.
+  es.onerror=()=>{if(unloading)return;conn=false;render();if(es&&es.readyState===2){es.onerror=null;checkSeat()}};
 }
 
 // ---------- shared pieces
@@ -297,32 +523,32 @@ function keypad(mode){
   const masked=mode!=="guess"&&!showPin;
   const k=n=>`<button class="k" data-k="${n}" ${entry.includes(n)?"disabled":""}>${n}</button>`;
   return `<div class="slots">${[0,1,2,3].map(i=>`<div class="slot${entry[i]?" f":""}${i===entry.length?" a":""}${i===pop?" pop":""}">${entry[i]?(masked?"•":entry[i]):""}</div>`).join("")}</div>
-  <div class="keys">${"123456789".split("").map(k).join("")}<button class="k" data-k="back" aria-label="Delete">⌫</button>${k("0")}<button class="k ok" data-k="ok" ${entry.length===4?"":"disabled"}>${mode==="set"?"LOCK PIN":mode==="change"?"CHANGE":"GUESS"}</button></div>`
-  +(mode!=="guess"?`<div class="kx"><button data-a="randpin">🎲 Random</button><button data-a="showpin">${showPin?"🙈 Hide digits":"👁 Show digits"}</button></div>`:"");
+  <div class="keys">${"123456789".split("").map(k).join("")}<button class="k" data-k="back" aria-label="Delete">${ic("delete")}</button>${k("0")}<button class="k ok" data-k="ok" ${entry.length===4?"":"disabled"}>${mode==="set"?"LOCK PIN":mode==="change"?"CHANGE":"GUESS"}</button></div>`
+  +(mode!=="guess"?`<div class="kx"><button data-a="randpin">${ic("dices")} Random</button><button data-a="showpin">${showPin?ic("eye-off")+" Hide digits":ic("eye")+" Show digits"}</button></div>`:"");
 }
 const status=(t,me)=>`<p class="status${me?" me":""}"><i></i>${t}</p>`;
 const turnStatus=s=>s.winner!=null?status("Game over"):s.turn===G.idx?status("Your move",true):status(PN(s.turn)+" is thinking…");
 function betResult(){const b=G.bet;if(!b)return"";
-  if(b.status==="won")return `<div class="betres">${b.iWon?`🏆 You won the bet — <b>${PN(1-G.idx)}</b> owes you <b>${esc(b.stake)}</b>`:`😅 ${PN(1-G.idx)} won the bet — you owe <b>${esc(b.stake)}</b>`}</div>`;
-  if(b.status==="draw")return `<div class="betres">🤝 A draw — the bet on <b>${esc(b.stake)}</b> is off.</div>`;return""}
-const result=(w,extra="")=>w==null?"":`<div class="fin"><b>${w===-1?"A draw.":w===G.idx?"You win. 🎉":PN(w)+" wins."}</b><small>${extra}</small>${betResult()}<button class="btn" data-a="rematch">Play again</button></div>`;
+  if(b.status==="won")return `<div class="betres">${b.iWon?`${ic("trophy")} You won the bet — <b>${PN(1-G.idx)}</b> owes you <b>${esc(b.stake)}</b>`:`${ic("hand-coins")} ${PN(1-G.idx)} won the bet — you owe <b>${esc(b.stake)}</b>`}</div>`;
+  if(b.status==="draw")return `<div class="betres">${ic("handshake")} A draw — the bet on <b>${esc(b.stake)}</b> is off.</div>`;return""}
+const result=(w,extra="")=>w==null?"":`<div class="fin"><b>${w===-1?"A draw.":w===G.idx?"You win.":PN(w)+" wins."}</b><small>${extra}</small>${betResult()}<button class="btn" data-a="rematch">Play again</button></div>`;
 const chips=g=>g.dead===4?'<span class="chip w">Cracked it</span>':!g.dead&&!g.injured?'<span class="chip z">no match</span>':`<span class="chips">${g.dead?`<span class="chip d">${g.dead} dead</span>`:""}${g.injured?`<span class="chip i">${g.injured} injured</span>`:""}</span>`;
-const STAKES=[["🤗","10 hugs"],["💋","A kiss"],["💆","5-min massage"],["🍳","Cook dinner"],["🍿","Pick the movie"],["🧋","Buy snacks"],["🎤","Sing a song"],["☕","Breakfast in bed"]];
-const stakeEmoji=t=>(STAKES.find(s=>s[1]===t)||["💞"])[0];
+const STAKES=[["heart-handshake","10 hugs"],["heart","A kiss"],["hand","5-min massage"],["chef-hat","Cook dinner"],["clapperboard","Pick the movie"],["cup-soda","Buy snacks"],["mic-vocal","Sing a song"],["coffee","Breakfast in bed"]];
+const stakeEmoji=t=>ic((STAKES.find(s=>s[1]===t)||["heart"])[0]);
 function betBar(){
   const s=G.st,b=G.bet,over=s&&s.winner!=null;
   if(b&&b.status==="pending"&&b.mine)return `<div class="betbar"><div class="betcard"><span class="e">${stakeEmoji(b.stake)}</span><div class="t"><small>You bet</small><b>${esc(b.stake)}</b> · <span class="mut">waiting for ${PN(1-G.idx)}<span class="dots"><i></i><i></i><i></i></span></span></div><button class="mini" data-bet="cancel">Cancel</button></div></div>`;
-  if(b&&b.status==="pending")return `<div class="betbar"><div class="betcard ask"><span class="e">${stakeEmoji(b.stake)}</span><div class="t"><small>${esc(b.byName)} wants to bet</small><b>${esc(b.stake)}</b><small>Loser of this round pays up.</small></div><div class="acts"><button class="mini y" data-bet="accept">Accept 🔥</button><button class="mini n" data-bet="decline">Nah</button></div></div></div>`;
-  if(b&&b.status==="on")return `<div class="betbar"><div class="betcard on"><span class="e">🔥</span><div class="t"><small>On the line this round</small><b>${stakeEmoji(b.stake)} ${esc(b.stake)}</b></div></div></div>`;
+  if(b&&b.status==="pending")return `<div class="betbar"><div class="betcard ask"><span class="e">${stakeEmoji(b.stake)}</span><div class="t"><small>${esc(b.byName)} wants to bet</small><b>${esc(b.stake)}</b><small>Loser of this round pays up.</small></div><div class="acts"><button class="mini y" data-bet="accept">${ic("flame")} Accept</button><button class="mini n" data-bet="decline">Nah</button></div></div></div>`;
+  if(b&&b.status==="on")return `<div class="betbar"><div class="betcard on"><span class="e">${ic("flame")}</span><div class="t"><small>On the line this round</small><b>${stakeEmoji(b.stake)} ${esc(b.stake)}</b></div></div></div>`;
   if(over)return"";
-  return `<div class="betbar"><button class="betbtn" data-a="betopen">💞 ${b&&b.status==="declined"?(b.mine?PN(1-G.idx)+" passed — try another bet":"Place a bet instead"):"Place a bet on this round"}</button></div>`;
+  return `<div class="betbar"><button class="betbtn" data-a="betopen">${ic("heart")} ${b&&b.status==="declined"?(b.mine?PN(1-G.idx)+" passed — try another bet":"Place a bet instead"):"Place a bet on this round"}</button></div>`;
 }
-function ghead(id){const g=GAMES.find(x=>x[0]===id);return `<div class="ghead"><p class="eyebrow">${g[4]} ${esc(g[1])}</p><button class="howbtn" data-how="${id}">? How to play</button></div>`}
+function ghead(id){const g=GAMES.find(x=>x[0]===id);return `<div class="ghead"><p class="eyebrow">${ic(g[4])} ${esc(g[1])}</p><button class="howbtn" data-how="${id}">${ic("circle-help")} How to play</button></div>`}
 
 // ---------- games
 function myCode(code,sub){
   const d=String(code).split("");
-  return `<div class="mycode"><div class="l"><small>🔐 Your secret code</small><div class="mcd${reveal?" show":""}">${d.map(x=>`<span>${reveal?x:"•"}</span>`).join("")}</div><small class="s2">${sub}</small></div><button class="eye" data-a="reveal">${reveal?"🙈 Hide":"👁 Show"}</button></div>`;
+  return `<div class="mycode"><div class="l"><small>${ic("lock-keyhole")} Your secret code</small><div class="mcd${reveal?" show":""}">${d.map(x=>`<span>${reveal?x:"•"}</span>`).join("")}</div><small class="s2">${sub}</small></div><button class="eye" data-a="reveal">${reveal?ic("eye-off")+" Hide":ic("eye")+" Show"}</button></div>`;
 }
 function notepad(){
   const k=G.code+"|"+G.round;if(np.k!==k)np={k,m:{}};
@@ -342,9 +568,14 @@ function vCode(){
   const hist=`<div class="tabs"><button class="tab${gtab==="mine"?" sel":""}" data-tab="mine">Your guesses · ${mine.length}</button><button class="tab${gtab==="theirs"?" sel":""}" data-tab="theirs">${PN(o)}’s · ${theirs.length}</button></div>`
    +(list.length?`<div class="hist">${[...list].reverse().map((g,k)=>`<div class="g${k===0&&n>seenG?" new":""}"><div><small>${gtab==="mine"?"You guessed":PN(o)+" guessed"}</small><span class="d">${g.guess}</span></div>${chips(g)}</div>`).join("")}</div>`:`<p class="wait">${gtab==="mine"?"No guesses yet. Make your first one below.":PN(o)+" hasn’t guessed yet."}</p>`);
   seenG=n;
-  return (done?result(s.winner,"Codes — you: "+s.secrets[i]+" · "+PN(o)+": "+s.secrets[o]):myCode(s.mine,PN(o)+" is trying to crack this")+turnStatus(s))+hist
-    +(!done?`<button class="ghost" style="padding:4px 12px 12px" data-a="np">📝 ${npOpen?"Hide":"Open"} notepad</button>`+(npOpen?notepad():""):"")
-    +(!done&&s.turn===i?`<p class="eyebrow">Guess ${PN(o)}’s code</p>${keypad("guess")}`:"");
+  const rec=s.rec?`Cracked in ${fmtMs(s.rec.ms)} · ${s.rec.guesses} guess${s.rec.guesses===1?"":"es"}${s.rec.hints?" · "+s.rec.hints+" hint"+(s.rec.hints>1?"s":""):""}${s.rec.fastest?"<br><span class='rec'>"+ic("trophy")+" New fastest crack ever!</span>":""}<br>`:"";
+  const hintsH=s.hints.length?`<div class="hints">${s.hints.map(d=>`<span class="hintc">${ic("lightbulb")} ${d} is in their code</span>`).join("")}</div>`:"";
+  const ph=s.partnerHints?`<p class="nphint" style="margin:0 0 10px">${ic("eye")} ${PN(o)} has bought ${s.partnerHints} hint${s.partnerHints>1?"s":""}</p>`:"";
+  const fc=G.stats&&G.stats.crack[0],clock=!done&&s.startAt?`<p class="nphint" style="margin:-8px 0 14px">${ic("timer")} <span class="clock" id="clock" data-start="${s.startAt}">${fmtMs(Date.now()+skew-s.startAt)}</span> · record: ${fc?fmtMs(fc.ms)+" by "+(fc.mine?"you":esc(fc.name)):"none yet"}</p>`:"";
+  const buy=!done&&s.turn===i&&s.hints.length<2?`<button class="buyhint" data-a="hintopen">${ic("lightbulb")} Buy a hint (${2-s.hints.length} left) · costs a forfeit</button>`:"";
+  return (done?result(s.winner,rec+"Codes — you: "+s.secrets[i]+" · "+PN(o)+": "+s.secrets[o]):myCode(s.mine,PN(o)+" is trying to crack this")+hintsH+ph+turnStatus(s)+clock)+hist
+    +(!done?`<button class="ghost" style="padding:4px 12px 12px" data-a="np">${ic("notebook-pen")} ${npOpen?"Hide":"Open"} notepad</button>`+(npOpen?notepad():""):"")
+    +buy+(!done&&s.turn===i?`<p class="eyebrow">Guess ${PN(o)}’s code</p>${keypad("guess")}`:"");
 }
 function vC4(){
   const s=G.st,over=s.winner!=null,my=s.turn===G.idx&&!over;
@@ -363,19 +594,21 @@ function vTtt(){
 }
 function vWyr(){
   const s=G.st,o=1-G.idx;
+  if(s.over){const t=s.total,m=s.matches,pc=m/t,lbl=pc>=.8?"Basically soulmates.":pc>=.5?"Pretty in sync.":pc>=.3?"Opposites attract.":"Total opposites. Fun!";
+    return `<div class="fin"><b>${lbl}</b><small>You matched on ${m} of ${t} questions.</small><button class="btn" data-a="rematch">Play again</button></div>`}
   const opt=c=>`<button class="big${c?" b":""}${s.mine===c?" sel":""}" data-pick="${c}" ${s.mine!=null?"disabled":""}><span>${esc(s.q[c])}</span><span class="who">${s.revealed?(s.mine===c?av(G.idx," sm"):"")+(s.partner===c?av(o," sm"):""):""}</span></button>`;
-  const msg=s.revealed?(s.mine===s.partner?"You chose the same. 💞":"Different answers. Ask them why."):s.mine!=null?"Waiting for "+PN(o)+"…":s.partnerPicked?PN(o)+" has answered. Your turn.":"Pick in secret. Reveal together.";
-  return `<p class="eyebrow">Question ${s.n+1}</p><h2 class="q">Would you rather…</h2>${opt(0)}<div class="mid">or</div>${opt(1)}<p class="note">${msg}</p>${s.revealed?'<button class="btn" style="margin-top:14px" data-a="next">Next question</button>':""}<p class="wait" style="margin-top:14px">Matches so far: <span class="num">${s.matches}</span> of <span class="num">${s.n+(s.revealed?1:0)}</span></p>`;
+  const msg=s.revealed?(s.mine===s.partner?"You chose the same.":"Different answers. Ask them why."):s.mine!=null?"Waiting for "+PN(o)+"…":s.partnerPicked?PN(o)+" has answered. Your turn.":"Pick in secret. Reveal together.";
+  return q3d(`<div class="qcard"><small>Question ${s.n+1} of ${s.total}</small><h2 class="q">Would you rather…</h2></div>`,"wyr"+G.round+"|"+s.n)+`${opt(0)}<div class="mid">or</div>${opt(1)}<p class="note">${msg}</p>${s.revealed?`<button class="btn" style="margin-top:14px" data-a="next">${s.n+1>=s.total?"See results":"Next question"}</button>`:""}<p class="wait" style="margin-top:14px">Matches so far: <span class="num">${s.matches}</span> of <span class="num">${s.n+(s.revealed?1:0)}</span></p>`;
 }
 function vKnow(){
   const s=G.st,o=1-G.idx;
   if(s.phase==="done")return result(s.winner,"Final score — you "+s.score[G.idx]+" · "+PN(o)+" "+s.score[o]);
-  const [q,opts]=s.q,L="ABCD",eb=`<p class="eyebrow">Question ${s.n+1} of ${s.total}</p>`;
+  const [q,opts]=s.q,L="ABCD",kq=q3d(`<div class="qcard"><small>Question ${s.n+1} of ${s.total}</small><h2 class="q">${esc(q)}</h2></div>`,"know"+G.round+"|"+s.n);
   const O=(t,mine,dis)=>opts.map((x,c)=>`<button class="opt${mine===c?" sel":""}" data-know="${t}:${c}" ${dis?"disabled":""}><span class="l">${L[c]}</span>${esc(x)}</button>`).join("");
-  if(s.phase==="self")return `${eb}<h2 class="q">${esc(q)}</h2><p class="mut c" style="margin:-10px 0 18px;font-size:14px">Answer for yourself.</p>${O("self",s.mySelf,s.mySelf!=null)}<p class="note">${s.mySelf!=null?"Waiting for "+PN(o)+"…":s.partnerSelfDone?PN(o)+" has answered.":""}</p>`;
-  if(s.phase==="guess")return `${eb}<h2 class="q">${esc(q)}</h2><p class="mut c" style="margin:-10px 0 18px;font-size:14px">How did <b style="color:var(--ink);font-weight:500">${PN(o)}</b> answer?</p>${O("guess",s.myGuess,s.myGuess!=null)}<p class="note">${s.myGuess!=null?"Waiting for "+PN(o)+"…":""}</p>`;
+  if(s.phase==="self")return `${kq}<p class="mut c" style="margin:-10px 0 18px;font-size:14px">Answer for yourself.</p>${O("self",s.mySelf,s.mySelf!=null)}<p class="note">${s.mySelf!=null?"Waiting for "+PN(o)+"…":s.partnerSelfDone?PN(o)+" has answered.":""}</p>`;
+  if(s.phase==="guess")return `${kq}<p class="mut c" style="margin:-10px 0 18px;font-size:14px">How did <b style="color:var(--ink);font-weight:500">${PN(o)}</b> answer?</p>${O("guess",s.myGuess,s.myGuess!=null)}<p class="note">${s.myGuess!=null?"Waiting for "+PN(o)+"…":""}</p>`;
   const right=s.myGuess===s.partnerSelf,theirs=s.partnerGuess===s.mySelf,m=(ok)=>`<span class="${ok?"tick":"cross"}">${ok?"✓":"✗"}</span>`;
-  return `${eb}<h2 class="q">${esc(q)}</h2><div class="rows">
+  return `${kq}<div class="rows">
    <div class="r"><span>${PN(o)} chose</span><b>${esc(opts[s.partnerSelf])}</b></div>
    <div class="r"><span>You guessed</span><b>${esc(opts[s.myGuess])} ${m(right)}</b></div>
    <div class="r"><span>You chose</span><b>${esc(opts[s.mySelf])}</b></div>
@@ -383,98 +616,132 @@ function vKnow(){
    <button class="btn" style="margin-top:22px" data-a="next">${s.n+1>=s.total?"See results":"Next question"}</button>`;
 }
 const GAMES=[
-  ["code","Dead & Injured","Hide a code. Crack theirs first.",vCode,"🔐"],
-  ["c4","Connect Four","Four in a row wins.",vC4,"🔴"],
-  ["ttt","Tic-Tac-Toe","Quick, classic, a little competitive.",vTtt,"❌"],
-  ["wyr","Would You Rather","Pick in secret. Reveal together.",vWyr,"🤔"],
-  ["know","Know Me","Guess how they’d answer. Learn something.",vKnow,"💭"]
+  ["code","Dead & Injured","Hide a code. Crack theirs first.",vCode,"lock-keyhole"],
+  ["c4","Connect Four","Four in a row wins.",vC4,"circle-dot"],
+  ["ttt","Tic-Tac-Toe","Quick, classic, a little competitive.",vTtt,"hash"],
+  ["wyr","Would You Rather","Pick in secret. Reveal together.",vWyr,"split"],
+  ["know","Know Me","Guess how they’d answer. Learn something.",vKnow,"brain"],
+  ["tod","Truth or Dare","Three spice levels. Chickening out costs you.",vTod,"flame"]
 ];
 
 // ---------- how to play
 const ex=(h,rows)=>`<div class="ex"><div class="er h"><span>${h[0]}</span><span>${h[1]}</span></div>${rows.map(r=>`<div class="er"><span class="num">${r[0]}</span><span>${r[1]}</span></div>`).join("")}</div>`;
 const HOW={
-  app:{t:"How Bored Together works",e:"✨",d:"A private game room for exactly two people.",s:[
+  app:{t:"How Bored Together works",e:"sparkles",d:"A private game room for exactly two people.",s:[
     ["Start a room","<ol><li>Type your name and pick an avatar.</li><li>Tap <b>Create a room</b>. You get a 5-letter code like <b>K7QPM</b>.</li><li>Tap <b>Send invite</b> or read the code to your person. They tap <b>Join</b> with the code.</li></ol>"],
     ["Playing","<p>Once you’re both in, pick any game. Scores carry across every game you play in the room. Tap <b>?</b> next to any game for its full rules.</p>"],
     ["Switching browser or phone","<p>Open the site anywhere (Safari, Chrome, another phone), enter the room code and <b>exactly the same name</b> you used before. You’ll land back in your own seat with your score — no “room is full” message. On the same network it even offers <b>Continue in room…</b> as soon as you type your name.</p>"],
-    ["Bets 💞","<p>Inside any game tap <b>Place a bet</b>. Pick a stake — hugs, a massage, dinner — or write your own. Your partner accepts or passes. When the round ends, the loser owes the winner. Debts show under <b>Who owes who</b> on the game list; tick them off when paid.</p>"],
-    ["Music 🎧","<p>Tap the player bar at the bottom. Whoever presses play starts the song for <b>both</b> of you, in sync. Open it full screen for the visualizer. You can mute music on just your device.</p>"],
+    ["Bets","<p>Inside any game tap <b>Place a bet</b>. Pick a stake — hugs, a massage, dinner — or write your own. Your partner accepts or passes. When the round ends, the loser owes the winner. Debts show under <b>Who owes who</b> on the game list; tick them off when paid.</p>"],
+    ["Music","<p>Tap the player bar at the bottom. Whoever presses play starts the song for <b>both</b> of you, in sync. Open it full screen for the visualizer. You can mute music on just your device.</p>"],
+    ["Wavelength — Spotify together","<p>Menu → <b>Wavelength</b>. Each of you connects your own Spotify (Premium). Tap <b>Start listening together</b>: whoever starts is the <b>DJ</b>, and whatever plays on the DJ’s Spotify plays on the other’s phone too — same song, same second. Skip, pause, or search a song in the app and it changes for both. Tap <b>Take the aux</b> to become the DJ. Keep the Spotify app open on both phones.</p>"],
+    ["Chat & voice notes","<p>Tap the chat bubble "+ic("message-circle")+" on the player bar (or <b>Chat</b> on the game list). Text each other, or tap the <b>mic</b> to record a <b>voice note</b> and tap send when you’re done. You’ll see when they’re typing and when they’ve read your message. The smiley button sends emoji that float up on their screen, and the buzz button sends a <b>Nudge</b>.</p>"],
+    ["Install & notifications","<p>Menu → <b>Install app</b> puts Bored Together on your home screen. Then Menu → <b>Notifications</b> to get a buzz when it’s your move, a bet comes in, or a voice note arrives. On iPhone, notifications only work from the home-screen app.</p>"],
+    ["Our songs","<p>Open the player and tap <b>Add a song</b> to upload an MP3/M4A (up to 25 MB). It’s shared with both of you.</p>"],
+    ["Stats","<p>Wins per game, current and best streaks, fastest Dead & Injured cracks, bets paid and hints bought — for as long as you keep this room.</p>"],
     ["Leaving & removing","<p>Tap <b>⋯</b> (top right) → <b>Exit room</b> to leave. The person who created the room can also <b>Remove</b> their partner. Rooms close after 12 hours of no activity.</p>"]]},
-  code:{t:"Dead & Injured",e:"🔐",d:"The Naija code-breaking classic. Crack their secret 4-digit code before they crack yours.",s:[
-    ["1 · Set your secret PIN","<ol><li>Pick <b>4 different digits</b> (0–9, no repeats). <b>0</b> can be first.</li><li>Tap <b>🎲 Random</b> if you can’t decide, or <b>🙈 Hide digits</b> if someone’s looking at your screen.</li><li>Tap <b>LOCK PIN</b>. You can change it until your partner locks theirs.</li></ol>"],
-    ["2 · Where to see your code","<p>Your code is pinned at the top of the game in the gold box <b>🔐 Your secret code</b>. Tap <b>👁 Show</b> to reveal it, <b>🙈 Hide</b> to cover it again.</p>"],
+  code:{t:"Dead & Injured",e:"lock-keyhole",d:"The Naija code-breaking classic. Crack their secret 4-digit code before they crack yours.",s:[
+    ["1 · Set your secret PIN","<ol><li>Pick <b>4 different digits</b> (0–9, no repeats). <b>0</b> can be first.</li><li>Tap <b>Random</b> if you can’t decide, or <b>Hide digits</b> if someone’s looking at your screen.</li><li>Tap <b>LOCK PIN</b>. You can change it until your partner locks theirs.</li></ol>"],
+    ["2 · Where to see your code","<p>Your code is pinned at the top of the game in the gold box <b>Your secret code</b>. Tap <b>Show</b> to reveal it, <b>Hide</b> to cover it again.</p>"],
     ["3 · Take turns guessing","<p>On your turn, type 4 different digits and tap <b>GUESS</b>. You’ll get clues:</p><ul><li><span class='chip d'>dead</span> — right digit, <b>right spot</b>.</li><li><span class='chip i'>injured</span> — right digit, <b>wrong spot</b>.</li><li><span class='chip z'>no match</span> — none of those 4 digits are in the code. (Super useful!)</li></ul><p>The clues don’t say <i>which</i> digit is dead or injured — that’s the puzzle.</p>"],
     ["Example — their secret is 4 2 7 1",ex(["Guess","Clue"],[["1234","1 dead · 2 injured"],["5689","no match"],["4721","2 dead · 2 injured"],["4271","4 dead — cracked it!"]])+"<p style='margin-top:8px'>In <b>1234</b>: the 2 is in the right place (dead); 1 and 4 are in the code but in the wrong place (injured); 3 isn’t in it at all.</p>"],
     ["4 · Winning","<p>First to get <b>4 dead</b> wins the round and a point. Both codes are revealed at the end.</p>"],
-    ["Tips","<ul><li>Open the <b>📝 notepad</b> and tap digits to cross out ones that can’t be in their code.</li><li>Switch to <b>their guesses</b> tab to see how close they are to yours.</li><li>A “no match” knocks out 4 digits at once — great opening move.</li></ul>"]]},
-  c4:{t:"Connect Four",e:"🔴",d:"Drop discs. First to line up four wins.",s:[
+    ["Hints","<p>Stuck? On your turn tap <b>Buy a hint</b>. Pick a forfeit (hugs, a kiss…) — you’ll owe it to your partner — and the game tells you <b>one digit that’s in their code</b> (not where). Max 2 per round. Your partner sees that you bought one.</p>"],
+    ["The clock","<p>Every round is timed from the moment both PINs lock. Whoever cracks a code gets their time saved — the fastest cracks ever are on the <b>Stats</b> page, along with guesses and hints used.</p>"],
+    ["Tips","<ul><li>Open the <b>notepad</b> and tap digits to cross out ones that can’t be in their code.</li><li>Switch to <b>their guesses</b> tab to see how close they are to yours.</li><li>A “no match” knocks out 4 digits at once — great opening move.</li></ul>"]]},
+  c4:{t:"Connect Four",e:"circle-dot",d:"Drop discs. First to line up four wins.",s:[
     ["How to play","<ol><li>You’re <b>red</b> or <b>gold</b> — see the legend under the board.</li><li>On your turn, tap any column. Your disc falls to the lowest empty slot.</li><li>Get <b>four in a row</b> — across, up-down or diagonal — to win.</li><li>If the board fills with no winner, it’s a draw.</li></ol>"],
     ["Tips","<ul><li>The middle column is the strongest — grab it early.</li><li>Before you drop, check: does your move give them a spot right above it?</li><li>Build threats on two lines at once so they can only block one.</li></ul>"],
     ["Turns","<p>Who starts alternates every rematch, so it stays fair.</p>"]]},
-  ttt:{t:"Tic-Tac-Toe",e:"❌",d:"The classic. Three in a row.",s:[
+  ttt:{t:"Tic-Tac-Toe",e:"hash",d:"The classic. Three in a row.",s:[
     ["How to play","<ol><li>One of you is <b>X</b>, the other <b>O</b> (shown under the board).</li><li>Tap an empty square on your turn.</li><li>Three in a row — across, down or diagonal — wins.</li><li>All nine filled with no line = draw.</li></ol>"],
     ["Tips","<ul><li>Start in a corner or the centre.</li><li>Always block their two-in-a-row first.</li><li>Create a “fork” — two ways to win at once.</li></ul>"]]},
-  wyr:{t:"Would You Rather",e:"🤔",d:"No winner here — just learning about each other.",s:[
+  wyr:{t:"Would You Rather",e:"split",d:"No winner here — just learning about each other.",s:[
     ["How to play","<ol><li>A question appears with two options.</li><li>Each of you picks <b>in secret</b>.</li><li>When both have picked, answers are revealed — your avatars show who picked what.</li><li>Tap <b>Next question</b> for another.</li></ol>"],
-    ["Why play","<p>Matches are counted at the bottom. The fun is in the different answers — ask each other <i>why</i>.</p>"]]},
-  know:{t:"Know Me",e:"💭",d:"How well do you really know each other? 8 questions.",s:[
+    ["Why play","<p>Each round is 10 questions, with a final result at the end. Matches are counted at the bottom. The fun is in the different answers — ask each other <i>why</i>.</p>"]]},
+  tod:{t:"Truth or Dare",e:"flame",d:"Take turns. Answer honestly or do the dare — or chicken out and pay.",s:[
+    ["Pick a level","<p><b>Tame</b> — sweet and silly. <b>Flirty</b> — compliments and butterflies. <b>Spicy</b> — for the two of you only. Either of you can switch levels between cards.</p>"],
+    ["Your turn","<ol><li>Tap <b>Truth</b> or <b>Dare</b>. A card is drawn and shows on both screens.</li><li>Answer it out loud, on a call, by voice note — whatever works.</li><li>Answer it: type it, tap the <b>mic</b> for a voice note, or tap <b>Did it in person</b>. Or <b>Chicken out</b>.</li><li>The turn passes to your partner.</li></ol>"],
+    ["Chickening out","<p>Skipping a card adds <b>“a forfeit of their choice”</b> to <b>Who owes who</b>. No take-backs.</p>"],
+    ["Answers & ending","<p>Your answer shows up on the card for both of you. Voice notes are perfect for dares like “sing for me”. Then either of you taps <b>Next card</b>. A round is 10 cards, and whoever chickened out less is the braver one.</p>"],
+    ["Cards don’t repeat","<p>Each level has its own deck. You won’t see the same card twice until the deck runs out.</p>"]]},
+  know:{t:"Know Me",e:"brain",d:"How well do you really know each other? 8 questions.",s:[
     ["Each question has two steps","<ol><li><b>Answer for yourself</b> — pick what’s true for you.</li><li><b>Guess their answer</b> — pick what you think your partner chose.</li></ol>"],
     ["Scoring","<p>You score 1 point every time you guess your partner’s answer correctly. After both guess, the reveal shows ✓ or ✗ for each of you.</p>"],
     ["Winning","<p>After 8 questions, whoever guessed right more often wins the round. Ties are a draw.</p>"]]}
 };
-function howHTML(id){const h=HOW[id];return `<div class="howtabs">${["app",...GAMES.map(g=>g[0])].map(k=>`<button class="${k===id?"sel":""}" data-howtab="${k}">${HOW[k].e} ${k==="app"?"Basics":esc(HOW[k].t)}</button>`).join("")}</div>
-  <div class="how"><div class="howhero"><span>${h.e}</span><div><b style="font-size:18px">${esc(h.t)}</b><p>${h.d}</p></div></div>${h.s.map(([t,b])=>`<h4>${t}</h4>${b}`).join("")}</div>`}
+function howHTML(id){const h=HOW[id];return `<div class="howtabs">${["app",...GAMES.map(g=>g[0])].map(k=>`<button class="${k===id?"sel":""}" data-howtab="${k}">${ic(HOW[k].e)} ${k==="app"?"Basics":esc(HOW[k].t)}</button>`).join("")}</div>
+  <div class="how"><div class="howhero"><span>${ic(h.e)}</span><div><b style="font-size:18px">${esc(h.t)}</b><p>${h.d}</p></div></div>${h.s.map(([t,b])=>`<h4>${t}</h4>${b}`).join("")}</div>`}
 
 // ---------- onboarding tour
 const TOUR=[
   ["Make a room",`<div class="ill-room"><small>ROOM CODE</small><div><span>K</span><span>7</span><span>Q</span><span>P</span><span>M</span></div></div>`,"Type your name, pick an avatar and tap <b>Create a room</b>. You get a 5-letter code."],
-  ["Bring your person",`<div class="ill-pair"><div class="a">😎</div><div class="h">💞</div><div class="a b">🌸</div></div>`,"Send the invite link or read them the code. They join with their own name — the room is just you two."],
-  ["Pick a game",`<div class="ill-games"><div><span>🔐</span>Dead &amp; Injured</div><div><span>🔴</span>Connect Four</div><div><span>💭</span>Know Me</div></div>`,"Five games, one running score. Tap <b>?</b> on any game for the full rules."],
-  ["Your secret code",`<div class="ill-code"><span>4</span><span>2</span><span>7</span><span>1</span></div>`,"In Dead &amp; Injured your PIN is pinned at the top of the screen. Tap <b>👁 Show</b> whenever you need to see it."],
-  ["Put something on it",`<div class="ill-bet"><div class="card"><div>🤗</div><div class="b">10 hugs</div></div></div>`,"Tap <b>💞 Place a bet</b> — hugs, a massage, dinner. If they accept, the loser pays up. We keep the tab."],
+  ["Bring your person",`<div class="ill-pair"><div class="a">${avImg("😎")}</div><div class="h">${ic("heart","fill")}</div><div class="a b">${avImg("🌸")}</div></div>`,"Send the invite link or read them the code. They join with their own name — the room is just you two."],
+  ["Pick a game",`<div class="ill-games"><div><span>${ic("lock-keyhole")}</span>Dead &amp; Injured</div><div><span>${ic("circle-dot")}</span>Connect Four</div><div><span>${ic("brain")}</span>Know Me</div></div>`,"Five games, one running score. Tap <b>?</b> on any game for the full rules."],
+  ["Your secret code",`<div class="ill-code"><span>4</span><span>2</span><span>7</span><span>1</span></div>`,"In Dead &amp; Injured your PIN is pinned at the top of the screen. Tap <b>Show</b> whenever you need to see it."],
+  ["Put something on it",`<div class="ill-bet"><div class="card"><div>${ic("heart-handshake")}</div><div class="b">10 hugs</div></div></div>`,"Tap <b>Place a bet</b> — hugs, a massage, dinner. If they accept, the loser pays up. We keep the tab."],
   ["Set the mood",`<div class="ill-music"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>`,"Tap the player at the bottom. Music plays for both of you, in sync, with a live visualizer."],
-  ["You’re in control",`<div class="ill-door">🚪</div>`,"<b>⋯</b> menu: change avatar, exit the room, or remove your partner. New browser? Join with the <b>same name</b> to get your seat back."]
+  ["Wavelength, with Spotify",`<div class="ill-spot">${spLogo()}</div>`,"Connect both your Spotify accounts and press <b>Start listening together</b> — same song, same second, on both phones."],
+  ["Send some love",`<div class="ill-love"><span>❤️</span><span>😘</span><span>🔥</span></div>`,"Tap the <b>chat bubble</b> on the player to chat: texts, voice notes, floating reactions, or a nudge that buzzes their phone."],
+  ["You’re in control",`<div class="ill-door">${ic("door-open")}<span class="run">${ic("arrow-right")}</span></div>`,"<b>⋯</b> menu: change avatar, exit the room, or remove your partner. New browser? Join with the <b>same name</b> to get your seat back."]
 ];
 function tourHTML(){const i=modal.i,[t,ill,p]=TOUR[i],last=i===TOUR.length-1;
   return `<div class="tour"><div class="anim${modal.back?" back":""}"><div class="ill">${ill}</div><h3>${t}</h3><p>${p}</p></div>
   <div class="tdots">${TOUR.map((_,k)=>`<i class="${k===i?"on":""}"></i>`).join("")}</div>
-  <div class="trow">${i?`<button class="ghost" data-tour="-1">Back</button>`:`<button class="ghost" data-x="close">Skip</button>`}<button class="btn" data-tour="${last?"done":1}">${last?"Let’s play 💞":"Next"}</button></div></div>`}
+  <div class="trow">${i?`<button class="ghost" data-tour="-1">Back</button>`:`<button class="ghost" data-x="close">Skip</button>`}<button class="btn" data-tour="${last?"done":1}">${last?"Let’s play":"Next"}</button></div></div>`}
+
+// ---------- "new feature" popup: Wavelength (Spotify)
+const SPNEW=[
+  ["Meet Wavelength",`<div class="ill-new"><span class="orb">${spLogo()}</span><span class="badge">NEW</span></div>`,"Listen to Spotify <b>together</b> — same song, same second, on both your phones. Here’s how it works."],
+  ["1 · You both connect",`<div class="ill-conn">${["You","Your person"].map((n,k)=>`<div class="cr${k?" d2":""}"><span class="cav">${ic("user")}</span><span class="ct"><b>${n}</b><small><em class="a">Not connected</em><em class="b">Connected</em></small></span><span class="cb"><em class="a">Connect</em><em class="b">${ic("check")}</em></span></div>`).join("")}</div>`,"Menu → <b>Wavelength</b> → <b>Connect</b>. Your person does the same on their phone. You both need Spotify Premium."],
+  ["2 · Press start, you’re the DJ",`<div class="ill-dj"><i class="ring"></i><i class="ring r2"></i><span class="core">${ic("headphones")}</span><span class="tag">DJ</span></div>`,"Tap <b>Start listening together</b>. Whatever you play on Spotify starts on their phone too."],
+  ["3 · Same song, same second",`<div class="ill-sync">${[0,1].map(()=>`<div class="ph"><div class="art"><i></i><i></i><i></i><i></i></div><div class="bar"><i></i></div><div class="pc">${ic("skip-back","fill")}${ic("pause","fill")}${ic("skip-forward","fill")}</div></div>`).join(`<div class="lnk">${ic("music")}</div>`)}</div>`,"Skip, pause or search a song here and it changes for both of you. Tap <b>Take the aux</b> to swap DJs."]
+];
 
 // ---------- modals
 function openM(m){modal=m;drawM()}
 function closeM(now){if(!modal)return;modal=null;if(now){layer.innerHTML="";return}layer.classList.add("layer-out");setTimeout(()=>{if(!modal){layer.innerHTML="";layer.classList.remove("layer-out")}},240)}
 function drawM(){
   if(!modal){layer.innerHTML="";return}layer.classList.remove("layer-out");
-  const m=modal,X=`<button class="x" data-x="close" aria-label="Close">✕</button>`;let h="",cls="";
+  const m=modal,X=`<button class="x" data-x="close" aria-label="Close">${ic("x")}</button>`;let h="",cls="";
   if(m.k==="tour"){cls="center";h=tourHTML()}
   else if(m.k==="how")h=`<div class="grab"></div><div class="sh"><h3>How to play</h3>${X}</div>${howHTML(m.g)}<button class="btn" style="margin-top:22px" data-x="close">Got it</button>`;
-  else if(m.k==="avatar")h=`<div class="grab"></div><div class="sh"><h3>Choose your avatar</h3>${X}</div><div class="avgrid">${AVATARS.map(a=>`<button class="avpick${a===myAv?" sel":""}" data-av="${a}">${a}</button>`).join("")}</div>`;
-  else if(m.k==="bet")h=`<div class="grab"></div><div class="sh"><h3>💞 Place a bet</h3>${X}</div><p class="mut" style="margin:-6px 0 14px;font-size:14px">Loser of this round owes the winner. ${G&&partner()?esc(partner().name):"Your partner"} has to accept first.</p>
-    <div class="stakes">${STAKES.map(([e,t])=>`<button class="stake${m.v===t?" sel":""}" data-stake="${esc(t)}"><span>${e}</span>${esc(t)}</button>`).join("")}</div>
+  else if(m.k==="avatar")h=`<div class="grab"></div><div class="sh"><h3>Choose your avatar</h3>${X}</div><div class="avgrid">${AVATARS.map(a=>`<button class="avpick${a===myAv?" sel":""}" data-av="${a}" aria-label="Avatar ${a}">${avImg(a)}</button>`).join("")}</div>`;
+  else if(m.k==="bet")h=`<div class="grab"></div><div class="sh"><h3>${ic("heart")} Place a bet</h3>${X}</div><p class="mut" style="margin:-6px 0 14px;font-size:14px">Loser of this round owes the winner. ${G&&partner()?esc(partner().name):"Your partner"} has to accept first.</p>
+    <div class="stakes">${STAKES.map(([e,t])=>`<button class="stake${m.v===t?" sel":""}" data-stake="${esc(t)}"><span>${ic(e)}</span>${esc(t)}</button>`).join("")}</div>
     <div class="custom"><input id="stk" maxlength="60" placeholder="Or write your own…" value="${STAKES.some(s=>s[1]===m.v)?"":esc(m.v||"")}"></div><button class="btn" data-a="betsend">Send bet</button>`;
   else if(m.k==="menu"){
     const p=partner(),host=G&&G.host===G.me;
-    if(m.c==="leave")h=`<div class="confirm"><div class="e">🚪</div><b>Exit this room?</b><p>You’ll leave room ${G.code}. ${p?esc(p.name)+" stays and can wait for someone new.":"The room closes when nobody’s in it."}</p><div class="row"><button class="btn line sm" data-m="back">Stay</button><button class="btn sm" data-a="leave">Exit room</button></div></div>`;
-    else if(m.c==="kick"&&p)h=`<div class="confirm"><div class="e">👋</div><b>Remove ${esc(p.name)}?</b><p>They’ll be sent back to the home screen and can’t rejoin this room from the same network for 30 minutes.</p><div class="row"><button class="btn line sm" data-m="back">Cancel</button><button class="btn sm" data-a="kick">Remove</button></div></div>`;
+    if(m.c==="leave")h=`<div class="confirm"><div class="e">${ic("log-out")}</div><b>Exit this room?</b><p>You’ll leave room ${G.code}. ${p?esc(p.name)+" stays and can wait for someone new.":"The room closes when nobody’s in it."}</p><div class="row"><button class="btn line sm" data-m="back">Stay</button><button class="btn sm" data-a="leave">Exit room</button></div></div>`;
+    else if(m.c==="kick"&&p)h=`<div class="confirm"><div class="e">${ic("user-x")}</div><b>Remove ${esc(p.name)}?</b><p>They’ll be sent back to the home screen and can’t rejoin this room from the same network for 30 minutes.</p><div class="row"><button class="btn line sm" data-m="back">Cancel</button><button class="btn sm" data-a="kick">Remove</button></div></div>`;
     else h=`<div class="grab"></div><div class="sh"><h3>Room ${G?G.code:""}</h3>${X}</div>
-      <button class="mi" data-a="avatar"><span>${esc(myAv)}</span>Change avatar</button>
-      <button class="mi" data-a="musicopen"><span>🎧</span>Music &amp; visualizer</button>
-      <button class="mi" data-how="${G&&G.game||"app"}"><span>📖</span>How to play<small>${G&&G.game?esc(GAMES.find(g=>g[0]===G.game)[1]):"Basics"}</small></button>
-      <button class="mi" data-a="tour"><span>✨</span>Quick tour</button>
-      <button class="mi" data-a="share"><span>💌</span>Copy invite link</button>
-      <button class="tgl${muted?"":" on"}" data-a="mute"><span>🔔 Sound effects</span><i></i></button>
-      ${host&&p?`<button class="mi danger" data-m="kick"><span>👋</span>Remove ${esc(p.name)} from room</button>`:""}
-      <button class="mi danger" data-m="leave"><span>🚪</span>Exit room</button>`;
+      <button class="mi" data-a="avatar"><span>${avImg(myAv)}</span>Change avatar</button>
+      ${p?`<button class="mi" data-a="chat"><span>${ic("message-circle")}</span>Chat with ${esc(p.name)}<small>${G.chatUnread?G.chatUnread+" new":""}</small></button>`:""}
+      <button class="mi" data-a="musicopen"><span>${ic("music")}</span>Music &amp; visualizer</button>
+      <button class="mi" data-a="spotify"><span>${spLogo()}</span>Wavelength<small>${G&&G.spotify&&G.spotify.on?"On":G&&G.spotify&&G.spotify.me.linked?"Connected":""}</small></button>
+      <button class="mi" data-a="stats"><span>${ic("chart-column")}</span>Stats</button>
+      <button class="mi" data-how="${G&&G.game||"app"}"><span>${ic("book-open")}</span>How to play<small>${G&&G.game?esc(GAMES.find(g=>g[0]===G.game)[1]):"Basics"}</small></button>
+      <button class="mi" data-a="tour"><span>${ic("sparkles")}</span>Quick tour</button>
+      <button class="mi" data-a="spnew"><span>${ic("party-popper")}</span>What’s new<small>Wavelength</small></button>
+      <button class="mi" data-a="share"><span>${ic("link")}</span>Copy invite link</button>
+      ${standalone()?"":`<button class="mi" data-a="install"><span>${ic("smartphone")}</span>Install app<small>Home screen</small></button>`}
+      <button class="tgl${G&&G.pushOn?" on":""}" data-a="pushtoggle"><span>${ic("bell-ring")}Notifications</span><i></i></button>
+      <button class="tgl${muted?"":" on"}" data-a="mute"><span>${ic("volume-2")}Sound effects</span><i></i></button>
+      ${host&&p?`<button class="mi danger" data-m="kick"><span>${ic("user-x")}</span>Remove ${esc(p.name)} from room</button>`:""}
+      <button class="mi danger" data-m="leave"><span>${ic("log-out")}</span>Exit room</button>`;
   }
   else if(m.k==="music"){const t=curTrack();h=`<div class="grab"></div><div class="sh"><h3>Now playing</h3>${X}</div><div class="msheet">
     <canvas id="viz"></canvas><div class="vmodes">${[["halo","Halo"],["wave","Silk"],["bars","Pulse"]].map(([k,n])=>`<button class="${vizMode===k?"sel":""}" data-viz="${k}">${n}</button>`).join("")}</div>
     <div class="mt"><b id="mtt">${esc(t.title)}</b><small id="mta">${esc(t.artist)}</small></div>
     <div class="seek" data-a="seek"><div><i id="sk"></i></div></div><div class="times"><span id="tc">0:00</span><span id="td">0:00</span></div>
-    <div class="mctl"><button class="pb" data-mu="prev" aria-label="Previous">⏮</button><button class="pb main" data-mu="toggle" id="mpp" aria-label="Play or pause">${au.paused?"▶":"❚❚"}</button><button class="pb" data-mu="next" aria-label="Next">⏭</button></div>
-    <div class="tl">${tracks().map((x,k)=>`<button class="tr${k===mTrack?" on":""}" data-track="${k}"><span class="n">${k===mTrack&&!au.paused?"♫":k+1}</span><span><b>${esc(x.title)}</b><small>${esc(x.artist)}</small></span></button>`).join("")}</div>
-    <button class="tgl${musicMuted?"":" on"}" data-a="mmute"><span>🔊 Music on this device</span><i></i></button>
-    <p class="mnote">🎶 Music is shared — when either of you plays, pauses or skips, it happens for both.</p></div>`}
+    <div class="mctl"><button class="pb" data-mu="prev" aria-label="Previous">${ic("skip-back","fill")}</button><button class="pb main" data-mu="toggle" id="mpp" aria-label="Play or pause">${au.paused?ic("play","fill"):ic("pause","fill")}</button><button class="pb" data-mu="next" aria-label="Next">${ic("skip-forward","fill")}</button></div>
+    <div class="tl">${tracks().map((x,k)=>`<button class="tr${k===mTrack?" on":""}" data-track="${k}"><span class="n">${k===mTrack&&!au.paused?ic("audio-lines"):k+1}</span><span><b>${esc(x.title)}</b><small>${esc(x.artist)}</small></span>${x.by&&G&&x.by===G.me?`<span class="del" data-unup="${x.id}" role="button" aria-label="Remove song">${ic("trash-2")}</span>`:""}</button>`).join("")}</div>
+    <div class="upl"><button data-a="upload" id="uplbtn">${ic("plus")} Add a song</button></div>
+    <button class="spcta" data-a="spotify"><span>${spLogo()}</span><span><b>Wavelength · Spotify together</b><small>Same song, same second, on both phones</small></span></button>
+    <button class="tgl${musicMuted?"":" on"}" data-a="mmute"><span>${ic("volume-2")}Music on this device</span><i></i></button>
+    <p class="mnote">${ic("music")} Music is shared — when either of you plays, pauses or skips, it happens for both.</p></div>`}
+  else if(XM[m.k]){const r=XM[m.k]();h=r.h;cls=r.cls||"";if(/spx/.test(cls))h=spNotes()+`<div class="spbody">${h}</div>`;else if(cls==="chat")h=chatFx()+`<div class="spbody">${h}</div>`}
   layer.innerHTML=`<div class="scrim" data-x="close"></div><div class="sheet ${cls}" role="dialog">${h}</div>`;
+  if(XA[m.k])XA[m.k]();
   if(m.k==="music"){sizeViz();kickLoop()}
   if(m.k==="bet"){const i=$("#stk");i&&i.addEventListener("input",()=>{modal.v=i.value;layer.querySelectorAll(".stake").forEach(b=>b.classList.remove("sel"))})}
 }
@@ -483,10 +750,10 @@ function drawM(){
 const tracks=()=>(G&&G.tracks)||[{title:"Ms. Jackson",artist:"Young Roddo",src:"/music/ms-jackson.m4a"},{title:"No Bad Grades",artist:"Young Roddo",src:"/music/no-bad-grades.m4a"}];
 let mTrack=-1,needTap=false,musicMuted=LS.get("ch_mm",false),vizMode=LS.get("ch_viz","halo");
 const curTrack=()=>tracks()[Math.max(0,mTrack<0?((G&&G.music&&G.music.track)||0):mTrack)];
-function wire(force){if(srcNode)return;if(!force&&!(ac&&ac.state==="running"))return;if(!ctx())return;try{srcNode=ac.createMediaElementSource(au);an=ac.createAnalyser();an.fftSize=512;an.smoothingTimeConstant=.8;mgain=ac.createGain();srcNode.connect(an);an.connect(mgain);mgain.connect(ac.destination);freq=new Uint8Array(an.frequencyBinCount);wave=new Uint8Array(an.fftSize);applyMM()}catch(e){an=null}}
+function wire(){if(srcNode||!ac||ac.state!=="running")return;try{srcNode=ac.createMediaElementSource(au);an=ac.createAnalyser();an.fftSize=512;an.smoothingTimeConstant=.8;mgain=ac.createGain();srcNode.connect(an);an.connect(mgain);mgain.connect(ac.destination);freq=new Uint8Array(an.frequencyBinCount);wave=new Uint8Array(an.fftSize);applyMM()}catch(e){an=null}}
 function applyMM(){if(mgain)mgain.gain.value=musicMuted?0:1;else au.muted=musicMuted}
 function setTrack(t){if(t!==mTrack){mTrack=t;au.src=tracks()[t].src;au.load()}}
-function playLocal(g){wire(g);const p=au.play();if(p)p.then(()=>{needTap=false;dock()}).catch(()=>{needTap=true;dock()})}
+function playLocal(g){if(g)unlock();else wire();const p=au.play();if(p)p.then(()=>{needTap=!!(srcNode&&ac&&ac.state!=="running");dock()}).catch(()=>{needTap=true;dock()})}
 function syncMusic(){
   if(!G||!G.music)return;const m=G.music;setTrack(m.track);
   const exp=m.playing?m.pos+Math.max(0,Date.now()+skew-m.at)/1000:m.pos;
@@ -507,15 +774,17 @@ const fmt=s=>isFinite(s)?Math.floor(s/60)+":"+String(Math.floor(s%60)).padStart(
 function dock(){
   const on=!!(S&&G);document.body.classList.toggle("docked",on);
   if(!on){dockEl.innerHTML="";return}
+  updMS();renderTray();
+  if(G.spotify&&G.spotify.on){dockEl.innerHTML=spDock();return}
   const t=curTrack(),playing=!au.paused;
   dockEl.innerHTML=`<div class="pill${needTap?" tap":""}"><button class="disc" data-a="musicopen" aria-label="Open player">${"<i></i>".repeat(4)}</button>
-   <button class="pt" data-a="${needTap?"tapin":"musicopen"}"><b>${needTap?"🎶 "+esc(partner()?partner().name:"Your partner")+" is playing music":esc(t.title)}</b><small>${needTap?"Tap to listen along":esc(t.artist)+(playing?" · playing for you both":" · tap to open player")}</small></button>
-   <button class="pb" data-mu="prev" aria-label="Previous">⏮</button><button class="pb main" data-mu="toggle" aria-label="Play or pause">${playing?"❚❚":"▶"}</button><button class="pb" data-mu="next" aria-label="Next">⏭</button>
+   <button class="pt" data-a="${needTap?"tapin":"musicopen"}"><b>${needTap?ic("music")+" "+esc(partner()?partner().name:"Your partner")+" is playing music":esc(t.title)}</b><small>${needTap?"Tap to listen along":esc(t.artist)+(playing?" · playing for you both":" · tap to open player")}</small></button>
+   <button class="pb main" data-mu="toggle" aria-label="Play or pause">${playing?ic("pause","fill"):ic("play","fill")}</button><button class="pb" data-mu="next" aria-label="Next">${ic("skip-forward","fill")}</button>${trayBtn()}
    <div class="prog"><i id="dp"></i></div></div>`;
 }
 function updSheet(){if(!modal||modal.k!=="music")return;const t=curTrack(),q=s=>layer.querySelector(s);
-  if(q("#mtt"))q("#mtt").textContent=t.title;if(q("#mta"))q("#mta").textContent=t.artist;if(q("#mpp"))q("#mpp").textContent=au.paused?"▶":"❚❚";
-  layer.querySelectorAll(".tr").forEach((b,k)=>{b.classList.toggle("on",k===mTrack);b.querySelector(".n").textContent=k===mTrack&&!au.paused?"♫":k+1})}
+  if(q("#mtt"))q("#mtt").textContent=t.title;if(q("#mta"))q("#mta").textContent=t.artist;if(q("#mpp"))q("#mpp").innerHTML=au.paused?ic("play","fill"):ic("pause","fill");
+  layer.querySelectorAll(".tr").forEach((b,k)=>{b.classList.toggle("on",k===mTrack);b.querySelector(".n").innerHTML=k===mTrack&&!au.paused?ic("audio-lines"):k+1})}
 
 // ---------- visualizers
 const bgC=$("#bg"),bg=bgC.getContext("2d");let raf=0,bgA=0,T0=performance.now(),dpr=Math.min(devicePixelRatio||1,1.6);
@@ -570,10 +839,277 @@ function drawViz(t,bass,mid,hi){
   }
 }
 
+// ---------- extras: ToD, tray, voice, push, install, Spotify, stats
+const REACT=["❤️","😘","😂","🔥","😭","👀","🥺","💃","🥰","😈"];
+const isIOS=/iP(hone|ad|od)/.test(navigator.userAgent)||(navigator.platform==="MacIntel"&&navigator.maxTouchPoints>1);
+const standalone=()=>matchMedia("(display-mode: standalone)").matches||navigator.standalone===true;
+const fmtMs=ms=>{ms=Math.max(0,ms|0);const s=Math.floor(ms/1000);return Math.floor(s/60)+":"+String(s%60).padStart(2,"0")};
+const ago=at=>{const d=(Date.now()+skew-at)/1000;return d<60?"just now":d<3600?Math.floor(d/60)+"m ago":d<86400?Math.floor(d/3600)+"h ago":Math.floor(d/86400)+"d ago"};
+let trayOpen=false,rec=null,spResults=[],spQuery="",deferredPrompt=null,spOpenAfter=false,lastSpOn=null,msKey="";
+const vAudio=new Audio();["play","pause","ended"].forEach(e=>vAudio.addEventListener(e,()=>{if(e!=="play")au.volume=1;vpSync()}));
+
+function todAnsHTML(a){
+  if(a.t==="text")return `<div class="todans-txt">${esc(a.text).replace(/\n/g,"<br>")}</div>`;
+  if(a.t==="voice")return `<div class="cvn todvn"><button class="vp${vPlaying===a.vid&&!vAudio.paused?" on":""}" data-vplay="${a.vid}" aria-label="Play answer">${ic("play","fill")}${ic("pause","fill")}</button><span class="wv">${waveBars(a.vid)}</span><small>${fmtMs((a.dur||0)*1000)}</small></div>`;
+  return `<div class="todans-live">${ic("check")} Done in person</div>`;
+}
+async function todSend(){const text=todDraft.trim();if(!text)return toast("Type your answer first.");const r=await act({t:"answer",text});if(r){todDraft="";sfx.lock()}}
+function vTod(){
+  const s=G.st,i=G.idx,o=1-i,mine=s.turn===i,L=[["tame",ic("smile")+" Tame"],["flirty",ic("heart")+" Flirty"],["deep",ic("sparkles")+" Deep"],["spicy",ic("flame")+" Spicy"]];
+  if(s.over){const c=s.chicken,d=s.done,brave=c[i]===c[o]?(d[i]===d[o]?-1:d[i]>d[o]?i:o):(c[i]<c[o]?i:o);
+    return `<div class="fin"><b>${brave<0?"Equally fearless.":brave===i?"You were braver.":PN(o)+" was braver."}</b><small>You: ${d[i]} done · ${c[i]} chickened out<br>${PN(o)}: ${d[o]} done · ${c[o]} chickened out</small><button class="btn" data-a="rematch">Play again</button></div>`}
+  const ck=s.card+"|"+s.n;if(ck!==todKey){todKey=ck;todDraft=""}
+  const lv=`<div class="lvls">${L.map(([k,n])=>`<button class="${s.level===k?"sel":""}" data-lvl="${k}" ${s.card?"disabled":""}>${n}</button>`).join("")}</div><p class="todprog">Card ${Math.min(s.n+1,s.total)} of ${s.total}</p>`;
+  let body;
+  if(!s.card)body=mine?status("Your turn — pick one",true)+`<div class="todpick"><button data-tod="truth"><span>${ic("message-circle-question")}</span>Truth</button><button class="dare" data-tod="dare"><span>${ic("zap")}</span>Dare</button></div>`
+    :status(PN(s.turn)+" is choosing…")+`<p class="wait">You’ll see their card the moment they draw it.</p>`;
+  else{const dare=s.kind==="dare";
+    body=q3d(`<div class="todcard${dare?" dare":""}"><small>${dare?ic("zap")+" Dare":ic("message-circle-question")+" Truth"} · for ${mine?"you":PN(s.turn)}</small><p>${esc(s.card)}</p></div>`,"tod"+G.round+"|"+ck);
+    if(s.answer)body+=`<div class="todans"><small>${mine?"Your":PN(s.turn)+"’s"} answer</small>${todAnsHTML(s.answer)}</div><button class="btn sp1" data-tod="done">${mine?"Next card":"Love it, next card"} ${ic("arrow-right")}</button>`;
+    else if(mine){const recT=rec&&rec.for==="tod";
+      body+=`<div class="todans"><small>${dare?"Prove it: record it, describe it, or do it in person":"Answer by typing or with a voice note"}</small><div class="ccomp todcomp">${recT
+        ?`<button class="cb2" data-a="reccancel" aria-label="Cancel recording">${ic("trash-2")}</button><div class="crec"><i></i><b class="num">${fmtMs(Math.floor((Date.now()-rec.t0)/1000)*1000)}</b><span>Recording… tap send</span></div><button class="cb2 send" data-a="todrec" aria-label="Send voice answer">${ic("send-horizontal")}</button>`
+        :`<textarea id="todin" rows="1" maxlength="500" placeholder="${dare?"Describe how you did it…":"Type your answer…"}">${esc(todDraft)}</textarea><button class="cb2${dare?" send":""}" data-a="todrec" aria-label="Record a voice answer">${ic("mic")}</button><button class="cb2${dare?"":" send"}" data-tod="answer" aria-label="Send answer">${ic("send-horizontal")}</button>`}</div></div>
+        <div class="todacts"><button class="btn line" data-tod="chicken">${ic("bird")} Chicken out</button><button class="btn" data-tod="live">${ic("check")} ${dare?"Did it in person":"Said it out loud"}</button></div><p class="hint">Chickening out = you owe ${PN(o)} a forfeit of their choice.</p>`}
+    else body+=`<p class="wait">Waiting for ${PN(s.turn)} to ${dare?"do it":"answer"}<span class="dots"><i></i><i></i><i></i></span></p>`;
+  }
+  return lv+body+`<div class="todscore"><span>You: ${s.done[i]} done · ${s.chicken[i]} ${ic("bird")}</span><span>${PN(o)}: ${s.done[o]} done · ${s.chicken[o]} ${ic("bird")}</span></div>`;
+}
+
+// tray
+function unseenVoice(){const v=G&&G.voices&&G.voices.find(x=>!x.mine);return v&&v.id!==LS.get("ch_vseen_"+G.code,"")}
+const trayBtn=()=>G&&G.players.length===2?`<button class="pb" data-a="chat" aria-label="Chat${G.chatUnread?", "+G.chatUnread+" unread":""}" style="position:relative;font-size:18px">${ic("message-circle")}${G.chatUnread?`<span class="cnt">${G.chatUnread>9?"9+":G.chatUnread}</span>`:""}</button>`:"";
+
+// ---------- chat (text + voice notes)
+let chatSig="",chatDraft="",typingT=0,partnerTyping=false,lastTypingSent=0,crxOpen=false,vPlaying="";
+const hm=at=>new Date(at).toLocaleTimeString([],{hour:"numeric",minute:"2-digit"});
+const dayLbl=at=>{const d=new Date(at).toDateString(),n=new Date();return d===n.toDateString()?"Today":d===new Date(n-864e5).toDateString()?"Yesterday":new Date(at).toLocaleDateString(undefined,{weekday:"short",day:"numeric",month:"short"})};
+const waveBars=id=>{let s=parseInt(String(id).slice(0,8),16)||7,h="";for(let k=0;k<24;k++){s=(s*1103515245+12345)&0x7fffffff;h+=`<i style="height:${22+s%78}%"></i>`}return h};
+const chatKey=()=>{const L=G.chat||[];return [L.length,L.length&&L[L.length-1].id,G.partnerRead,L.filter(m=>m.gone).length].join("|")};
+function chatListHTML(){
+  const L=G.chat||[];if(!L.length)return `<div class="cempty">${ic("message-circle")}Say hi to ${PN(1-G.idx)}. Type a message or tap the mic for a voice note.</div>`;
+  let h="",day="",prev=null;
+  for(const m of L){const d=dayLbl(m.at);if(d!==day){h+=`<div class="cday">${d}</div>`;day=d;prev=null}
+    const gap=prev&&(prev.mine!==m.mine||m.at-prev.at>300000)?" gap":"";
+    const body=m.t==="voice"?(m.gone?`<span style="font-size:13px;opacity:.75">${ic("mic")} Voice note expired</span>`
+      :`<div class="cvn"><button class="vp${vPlaying===m.vid&&!vAudio.paused?" on":""}" data-vplay="${m.vid}" aria-label="Play voice note">${ic("play","fill")}${ic("pause","fill")}</button><span class="wv">${waveBars(m.vid)}</span><small>${fmtMs((m.dur||0)*1000)}</small></div>`)
+      :esc(m.text).replace(/\n/g,"<br>");
+    h+=`<div class="cm${m.mine?" me":""}${gap}">${body}<time>${hm(m.at)}</time></div>`;prev=m}
+  const last=L[L.length-1];if(last.mine)h+=`<div class="seen">${G.partnerRead>=last.at?ic("check")+" Seen":"Sent"}</div>`;
+  return h;
+}
+function chatStatus(){const p=partner();if(!p)return `<small>Not here yet</small>`;if(partnerTyping)return `<small class="typ">typing<span class="dots"><i></i><i></i><i></i></span></small>`;return `<small class="${p.online?"on":""}"><i></i>${p.online?"Online":"Away"}</small>`}
+function composerHTML(){
+  if(rec&&rec.for!=="tod"){const s=Math.floor((Date.now()-rec.t0)/1000);return `<button class="cb2" data-a="reccancel" aria-label="Cancel recording">${ic("trash-2")}</button><div class="crec"><i></i><b class="num">${fmtMs(s*1000)}</b><span>Recording… tap send</span></div><button class="cb2 send" data-a="rec" aria-label="Send voice note">${ic("send-horizontal")}</button>`}
+  const has=!!chatDraft.trim();
+  return `<button class="cb2" data-a="crx" aria-label="Reactions">${ic("smile")}</button><textarea id="cin" rows="1" maxlength="1000" placeholder="Message ${PN(1-G.idx)}…" enterkeyhint="send">${esc(chatDraft)}</textarea><button class="cb2 send" data-a="${has?"csend":"rec"}" id="cbtn" aria-label="${has?"Send":"Record a voice note"}">${has?ic("send-horizontal"):ic("mic")}</button>`;
+}
+function bindComposer(){const t=$("#cin");if(!t)return;const grow=()=>{t.style.height="44px";t.style.height=Math.min(120,t.scrollHeight+2)+"px"};grow();
+  t.addEventListener("input",()=>{chatDraft=t.value;grow();const b=$("#cbtn"),has=!!chatDraft.trim();
+    if(b&&(b.dataset.a==="csend")!==has){b.dataset.a=has?"csend":"rec";b.innerHTML=has?ic("send-horizontal"):ic("mic");b.setAttribute("aria-label",has?"Send":"Record a voice note")}
+    if(has&&S&&Date.now()-lastTypingSent>2500){lastTypingSent=Date.now();fetch("/api/typing",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(S)}).catch(()=>{})}});
+  t.addEventListener("keydown",e=>{if(e.key==="Enter"&&!e.shiftKey&&!e.isComposing){e.preventDefault();chatSend()}});
+}
+async function chatSend(){const text=chatDraft.trim();if(!text)return;const t=$("#cin"),set=v=>{chatDraft=v;if(t){t.value=v;t.dispatchEvent(new Event("input"))}};
+  set("");sfx.pop();lastTypingSent=0;const r=await api("chat",{text});if(!r)set(text);if(t)t.focus()}
+function updComposer(){const c=$("#ccomp");if(c){c.innerHTML=composerHTML();bindComposer()}}
+function updChatStatus(){const s=$("#cstat");if(s)s.innerHTML=chatStatus()}
+function markRead(){if(G&&G.chatUnread&&!document.hidden&&modal&&modal.k==="chat")api("chatread")}
+function updChat(){if(!modal||modal.k!=="chat"||!G)return;updChatStatus();const k=chatKey();if(k===chatSig)return markRead();chatSig=k;
+  const l=$("#clist");if(!l)return;const L=G.chat||[],near=l.scrollHeight-l.scrollTop-l.clientHeight<140||(L.length&&L[L.length-1].mine);
+  l.innerHTML=chatListHTML();if(near)l.scrollTop=l.scrollHeight;markRead()}
+function recUI(){renderTray();updComposer();if(G&&G.game==="tod"&&S)render()}
+function vpSync(){document.querySelectorAll(".cvn .vp").forEach(b=>b.classList.toggle("on",b.dataset.vplay===vPlaying&&!vAudio.paused))}
+function renderTray(){
+  const el=$("#tray");if(!(S&&G&&G.players.length===2&&trayOpen)){el.innerHTML="";return}
+  const secs=rec?Math.floor((Date.now()-rec.t0)/1000):0,vs=G.voices||[];
+  el.innerHTML=`<div class="tpanel"><div class="tlabel" style="margin-top:0">Send a reaction</div><div class="rx">${REACT.map(e=>`<button data-rx="${e}">${e}</button>`).join("")}</div>
+  <div class="trow2"><button data-a="nudge">${ic("vibrate")} Nudge</button><button class="rec${rec?" on":""}" data-a="rec">${rec?ic("square","fill")+" Send · 0:"+String(secs).padStart(2,"0"):ic("mic")+" Voice note"}</button>${rec?`<button data-a="reccancel" style="flex:0 0 46px" aria-label="Cancel">${ic("x")}</button>`:""}</div>
+  <div class="tlabel">Voice notes</div><div class="vl">${vs.length?vs.map(v=>`<div class="vn"><button data-vplay="${v.id}" aria-label="Play">${ic("play","fill")}</button><div><b>${v.mine?"You":esc(v.byName)}</b> <small>· ${Math.round(v.dur)||"?"}s · ${ago(v.at)}</small></div></div>`).join(""):'<p class="mut" style="font-size:13px;margin:4px 0">No voice notes yet.</p>'}</div></div>`;
+}
+async function recStart(target="chat"){
+  if(!navigator.mediaDevices||!window.MediaRecorder)return toast("Voice notes aren’t supported in this browser.");
+  try{const stream=await navigator.mediaDevices.getUserMedia({audio:true});
+    const mime=["audio/mp4","audio/webm;codecs=opus","audio/webm"].find(m=>MediaRecorder.isTypeSupported(m))||"";
+    const mr=new MediaRecorder(stream,mime?{mimeType:mime}:undefined);rec={mr,chunks:[],t0:Date.now(),stream,cancel:false,for:target};
+    mr.ondataavailable=e=>{if(e.data&&e.data.size)rec&&rec.chunks.push(e.data)};const me=rec;mr.onstop=()=>recDone(me);mr.start(250);
+    rec.timer=setInterval(()=>{recUI();if(rec&&Date.now()-rec.t0>60000)recStop()},500);recUI();buzz(20);sfx.pop()}
+  catch(e){toast("Microphone blocked — allow it in your settings.")}
+}
+function vb0(){$("#vb").innerHTML=""}
+function recStop(cancel){if(!rec)return;rec.cancel=!!cancel;clearInterval(rec.timer);try{rec.mr.stop()}catch(e){}rec.stream.getTracks().forEach(t=>t.stop())}
+async function recDone(r){rec=null;recUI();if(r.cancel)return;const dur=(Date.now()-r.t0)/1000;if(dur<.7)return toast("Too short — tap, talk, then tap send.");
+  const type=((r.mr.mimeType||(r.chunks[0]&&r.chunks[0].type)||"audio/webm").split(";")[0]),blob=new Blob(r.chunks,{type});
+  try{const res=await fetch("/api/voice?"+new URLSearchParams({...S,dur:dur.toFixed(1),...(r.for==="tod"?{for:"tod"}:{})}),{method:"POST",headers:{"Content-Type":type},body:blob});const j=await res.json();if(!res.ok)throw j.error;if(r.for==="tod")toast("Answer sent","mic");else if(!(modal&&modal.k==="chat"))toast("Voice note sent","mic");sfx.bet()}
+  catch(e){toast(typeof e==="string"?e:"Couldn’t send the voice note.")}}
+function playVoice(id){if(vPlaying===id&&!vAudio.paused){vAudio.pause();return}if(!au.paused)au.volume=.25;vPlaying=id;vAudio.src="/voice/"+id;const p=vAudio.play();if(p)p.catch(()=>{au.volume=1;toast("Tap play to listen","play")})}
+
+// incoming effects
+function burst(e){for(let k=0;k<16;k++){const d=document.createElement("span");d.className="flyer";d.textContent=e;d.style.left=(5+Math.random()*85)+"vw";d.style.fontSize=(26+Math.random()*24)+"px";
+  d.style.setProperty("--dx",(Math.random()*160-80)+"px");d.style.setProperty("--rt",(Math.random()*60-30)+"deg");d.style.animationDuration=(2.2+Math.random()*1.6)+"s";d.style.animationDelay=Math.random()*.6+"s";document.body.appendChild(d);setTimeout(()=>d.remove(),4600)}}
+function onFx(o){
+  if(o.t==="react"){burst(o.e);sfx.pop();if(G&&o.by!==G.me)buzz(30)}
+  else if(o.t==="nudge"){const d=document.createElement("div");d.className="nudgefx";document.body.appendChild(d);setTimeout(()=>d.remove(),1700);document.body.classList.add("shakey");setTimeout(()=>document.body.classList.remove("shakey"),900);burst("💞");buzz([80,60,80,60,220]);sfx.join();toast(o.name+" is thinking of you","heart")}
+  else if(o.t==="chat"){partnerTyping=false;clearTimeout(typingT);if(modal&&modal.k==="chat"){sfx.pop();updChatStatus()}else{toast(o.name+": "+o.text,"message-circle");sfx.bet();buzz(30)}}
+  else if(o.t==="typing"){partnerTyping=!!o.on;clearTimeout(typingT);if(partnerTyping)typingT=setTimeout(()=>{partnerTyping=false;updChatStatus()},4000);updChatStatus()}
+  else if(o.t==="voice"&&modal&&modal.k==="chat"){partnerTyping=false;updChatStatus();sfx.bet()}
+  else if(o.t==="voice"){$("#vb").innerHTML=`<div class="vbub"><button class="p" data-vplay="${o.id}" aria-label="Play">${ic("play","fill")}</button><div class="t" data-a="chat"><b>${ic("mic")} ${esc(o.name)}</b><small>Voice note · ${Math.round(o.dur)||"?"}s</small></div><button class="x" data-a="vbx" aria-label="Dismiss">${ic("x")}</button></div>`;
+    clearTimeout(onFx.vt);onFx.vt=setTimeout(()=>$("#vb").innerHTML="",12000);sfx.bet();buzz([40,40,40]);playVoice(o.id);LS.set("ch_vseen_"+G.code,o.id)}
+  else if(o.t==="hint"){toast(o.name+" bought a hint — they owe you "+o.stake,"lightbulb");sfx.bet()}
+}
+function afterUpdate(p){
+  const sp=G.spotify;if(sp){if(lastSpOn!=null&&sp.on&&!lastSpOn&&sp.dj==="partner"){toast(sp.djName+" started Wavelength — listening together","headphones");sfx.join()}lastSpOn=sp.on}
+  if(spOpenAfter){spOpenAfter=false;setTimeout(()=>openM({k:"spotify"}),300)}
+  if(modal&&modal.k==="spotify"&&document.activeElement&&document.activeElement.id!=="spq")drawM();
+  updChat();
+  if(modal&&modal.k==="music"&&p&&p.tracks&&p.tracks.length!==G.tracks.length){const ub=$("#uplbtn"),busy=ub&&/Uploading/.test(ub.textContent);if(!busy)drawM()}
+}
+
+// lock screen / control centre for our own songs
+function updMS(){
+  if(!("mediaSession" in navigator)||!G)return;
+  try{if(G.spotify&&G.spotify.on)return;const t=curTrack(),k=t.title+t.artist;
+    if(k!==msKey){msKey=k;navigator.mediaSession.metadata=new MediaMetadata({title:t.title,artist:t.artist,album:"Bored Together",artwork:[{src:"/icon-192.png",sizes:"192x192",type:"image/png"},{src:"/icon-512.png",sizes:"512x512",type:"image/png"}]})}
+    navigator.mediaSession.playbackState=au.paused?"paused":"playing";
+    if(isFinite(au.duration)&&au.duration>0)navigator.mediaSession.setPositionState({duration:au.duration,position:Math.min(au.currentTime,au.duration),playbackRate:1})}catch(e){}
+}
+
+// push notifications + install
+const u8=b=>{const s=atob(b.replace(/-/g,"+").replace(/_/g,"/")+"===".slice((b.length+3)%4));return Uint8Array.from(s,c=>c.charCodeAt(0))};
+async function pushToggle(){
+  if(G.pushOn){await api("pushoff");try{const r=await navigator.serviceWorker.ready;const s=await r.pushManager.getSubscription();s&&await s.unsubscribe()}catch(e){}return toast("Notifications off.")}
+  if(!("serviceWorker" in navigator)||!("PushManager" in window)||!("Notification" in window)){if(isIOS&&!standalone())return openM({k:"install",why:"push"});return toast("This browser can’t do notifications.")}
+  const perm=await Notification.requestPermission();if(perm!=="granted")return toast("Notifications are blocked — allow them in Settings.");
+  try{const reg=await navigator.serviceWorker.ready;let sub=await reg.pushManager.getSubscription();const key=u8(G.vapid);
+    if(sub){const old=sub.options&&sub.options.applicationServerKey;if(old&&new Uint8Array(old).join()!==key.join()){await sub.unsubscribe();sub=null}}
+    if(!sub)sub=await reg.pushManager.subscribe({userVisibleOnly:true,applicationServerKey:key});
+    if(await api("pushsub",{sub:sub.toJSON()}))toast("Notifications on","bell-ring")}catch(e){toast("Couldn’t turn on notifications: "+(e.message||e))}
+}
+async function doInstall(){if(deferredPrompt){deferredPrompt.prompt();const c=await deferredPrompt.userChoice;deferredPrompt=null;if(c.outcome==="accepted")toast("Installed","check");return}openM({k:"install"})}
+
+// Spotify
+const spLogin=()=>`/spotify/login?${new URLSearchParams(S)}`;
+const spPos=sp=>Math.min(sp.track?sp.track.dur:0,sp.pos+(sp.playing?Date.now()+skew-sp.at:0));
+function spDock(){const sp=G.spotify,t=sp.track;
+  return `<div class="pill"><button class="disc" data-a="spotify" aria-label="Open Spotify">${t&&t.art?`<img src="${esc(t.art)}" alt="">`:"<i></i>".repeat(4)}</button>
+  <button class="pt" data-a="spotify"><b>${t?esc(t.name):"Spotify · waiting for music"}</b><small>${spLogo()} ${t?esc(t.artists)+" · ":""}DJ ${sp.dj==="me"?"you":esc(sp.djName||"")}</small></button>
+  <button class="pb main" data-sp="toggle" aria-label="Play or pause">${sp.playing?ic("pause","fill"):ic("play","fill")}</button><button class="pb" data-sp="next" aria-label="Next">${ic("skip-forward","fill")}</button>${trayBtn()}<div class="prog"><i id="spdp"></i></div></div>`}
+function spResHTML(){return spResults.map(t=>`<button class="sres" data-spuri="${esc(t.uri)}">${t.art?`<img src="${esc(t.art)}" alt="">`:`<span style="width:44px;display:grid;place-items:center;color:var(--mut)">${ic("music")}</span>`}<span class="t"><b>${esc(t.name)}</b><small>${esc(t.artists)}</small></span><span class="spg">${ic("play","fill")}</span></button>`).join("")}
+const XM={
+  spotify(){const sp=G.spotify,p=partner(),pn=p?esc(p.name):"Your partner",X=`<button class="x" data-x="close" aria-label="Close">${ic("x")}</button>`;let h=`<div class="grab"></div><div class="sh"><h3>${spLogo()}<span>Wavelength<small class="spsub">Listen on Spotify, together</small></span></h3>${X}</div>`;
+    if(!sp.enabled)return{h:h+`<div class="how"><p>Spotify isn’t switched on for this server yet. It takes about 5 minutes, once:</p><ol class="steps"><li>Go to <b>developer.spotify.com/dashboard</b> (log in with the Premium account) → <b>Create app</b>. Tick <b>Web API</b>.</li><li>Redirect URI: <b>${esc(location.origin)}/spotify/callback</b></li><li>In the app’s <b>User Management</b>, add both your Spotify emails.</li><li>On Render → your service → <b>Environment</b>: add <b>SPOTIFY_CLIENT_ID</b> and <b>SPOTIFY_CLIENT_SECRET</b> from the app’s settings. Save — it redeploys.</li></ol><p>Full details are in README-DEPLOY.md.</p></div>`,cls:"spx"};
+    h+=`<div class="sprow"><span class="av sm2">${avImg(myAv)}</span><div class="t"><b>You</b><small>${sp.me.linked?"Connected · "+esc(sp.me.name):"Not connected"}</small></div>${sp.me.linked?`<button class="spbtn line" data-sp="unlink">Disconnect</button>`:`<a class="spbtn" href="${spLogin()}">Connect</a>`}</div>
+      <div class="sprow"><span class="av sm2 p1">${avImg(p?p.avatar:"🙂")}</span><div class="t"><b>${pn}</b><small>${sp.partner.linked?"Connected · "+esc(sp.partner.name):"Not connected yet — they connect on their phone"}</small></div></div>`;
+    if(!sp.me.linked&&isIOS&&standalone())h+=`<p class="mnote" style="text-align:left">On iPhone, Spotify login works best in Safari: open this site in Safari once and connect there — it carries over to the home-screen app.</p>`;
+    if(!sp.on)h+=`<button class="btn" style="margin-top:16px;background:#1ed760;color:#06260f;box-shadow:0 14px 28px -14px #1ed760" data-sp="start" ${sp.me.linked?"":"disabled"}>${ic("headphones")} Start listening together</button><p class="mnote">You’ll be the DJ — whatever plays on your Spotify plays on ${pn}’s too, in sync.</p>`;
+    else{const t=sp.track,pos=t?spPos(sp):0;
+      h+=`<div class="npc">${t&&t.art?`<img src="${esc(t.art)}" alt="">`:`<span class="ph">${ic("headphones")}</span>`}<div class="t"><b>${t?esc(t.name):"Nothing playing yet"}</b><small>${t?esc(t.artists):"DJ: press play on Spotify"}</small><small class="spg">${ic("disc-3")} DJ: ${sp.dj==="me"?"You":esc(sp.djName||"")}</small></div></div>
+      ${t?`<div class="seek" data-spseek="1"><div><i id="spk" style="width:${t.dur?pos/t.dur*100:0}%"></i></div></div><div class="times"><span id="spt">${fmtMs(pos)}</span><span>${fmtMs(t.dur)}</span></div>`:""}
+      <div class="mctl"><button class="pb" data-sp="prev" aria-label="Previous">${ic("skip-back","fill")}</button><button class="pb main" data-sp="toggle" aria-label="Play or pause">${sp.playing?ic("pause","fill"):ic("play","fill")}</button><button class="pb" data-sp="next" aria-label="Next">${ic("skip-forward","fill")}</button></div>
+      <div class="trow2">${sp.dj==="partner"?`<button data-sp="dj" ${sp.me.linked?"":"disabled"}>${ic("disc-3")} Take the aux</button>`:""}<button data-sp="stop">Stop listening together</button></div>`;
+      if(!sp.partner.linked)h+=`<p class="mnote" style="text-align:left">${pn} hasn’t connected Spotify yet — they’ll be synced as soon as they do.</p>`}
+    if(sp.err)h+=`<div class="sperr">You: ${esc(sp.err)}</div>`;if(sp.partnerErr&&sp.on)h+=`<div class="sperr">${pn}: ${esc(sp.partnerErr)}</div>`;
+    if(sp.me.linked||sp.partner.linked)h+=`<div class="tlabel" style="margin-top:20px">Play something for both of you</div><div class="custom"><input id="spq" placeholder="Search songs…" value="${esc(spQuery)}" enterkeyhint="search"><button class="spbtn" data-sp="search">Search</button></div><div id="spres">${spResHTML()}</div>`;
+    h+=`<p class="mnote" style="text-align:left">Both of you need Spotify Premium. Keep the Spotify app open on both phones (it can be in the background). Whatever the DJ does in Spotify — skip, pause, a playlist — follows on the other phone within a few seconds.</p>`;
+    return{h,cls:"spx"}},
+  spnew(){const i=modal.i||0,last=SPNEW.length-1,[t,ill,p]=SPNEW[i];
+    return{cls:"center spx",h:`<div class="tour"><p class="eyebrow spntag">${spLogo()} New feature</p><div class="anim${modal.back?" back":""}"><div class="ill">${ill}</div><h3>${t}</h3><p>${p}</p></div>
+    <div class="tdots">${SPNEW.map((_,k)=>`<i class="${k===i?"on":""}"></i>`).join("")}</div>
+    <div class="trow">${i?`<button class="ghost" data-spn="-1">Back</button>`:`<button class="ghost" data-x="close">Later</button>`}${i===last?`<button class="btn spgo" data-spn="go">${ic("headphones")} Try it now</button>`:`<button class="btn spgo" data-spn="1">${i?"Next":"Show me how"}</button>`}</div></div>`}},
+  chat(){const p=partner();return{cls:"chat",h:`<div class="chath"><span class="av p${1-G.idx}">${avImg(p?p.avatar:"🙂")}</span><div class="t"><b>${p?esc(p.name):"Your partner"}</b><span id="cstat">${chatStatus()}</span></div><button class="hb" data-a="nudge" aria-label="Send a nudge">${ic("vibrate")}</button><button class="hb" data-x="close" aria-label="Close">${ic("x")}</button></div>
+    <div class="clist" id="clist">${chatListHTML()}</div>${crxOpen?`<div class="crx">${REACT.map(e=>`<button data-rx="${e}">${e}</button>`).join("")}</div>`:""}<div class="ccomp" id="ccomp">${composerHTML()}</div>`}},
+  stats(){const st=G.stats,me=G.idx,o=1-me,X=`<button class="x" data-x="close" aria-label="Close">${ic("x")}</button>`,tot=w=>Object.values(w||{}).reduce((a,b)=>a+b,0),W=[tot(st.wins[me]),tot(st.wins[o])];
+    const row=(lbl,a,b,hi=true)=>`<div>${lbl}</div><div class="v${hi&&a>b?" lead":""}">${a}</div><div class="v${hi&&b>a?" lead":""}">${b}</div>`;
+    return{h:`<div class="grab"></div><div class="sh"><h3>${ic("chart-column")} Stats</h3>${X}</div>
+    <div class="stbig"><div><b>${W[0]}</b><small>${avImg(myAv,"in")} Your wins</small></div><div><b>${W[1]}</b><small>${partner()?avImg(partner().avatar,"in"):""} ${PN(o)}’s wins</small></div>
+    <div><b>${st.rounds}</b><small>Rounds played</small></div><div><b>${st.streak?ic("flame")+" "+st.streak.n:"—"}</b><small>${st.streak?(st.streak.idx===me?"Your":PN(st.streak.idx)+"’s")+" streak":"No streak yet"}</small></div></div>
+    <div class="stg" style="margin-top:14px"><div class="h">Wins by game</div><div class="h v">You</div><div class="h v">${PN(o)}</div>
+    ${["code","c4","ttt","know"].map(g=>row(ic(GAMES.find(x=>x[0]===g)[4])+" "+GAMES.find(x=>x[0]===g)[1],(st.wins[me]||{})[g]||0,(st.wins[o]||{})[g]||0)).join("")}
+    ${row(ic("flame")+" Best streak",st.best[me],st.best[o])}${row(ic("heart")+" Bets &amp; forfeits paid",st.paid[me],st.paid[o])}${row(ic("lightbulb")+" Hints bought",st.hints[me],st.hints[o],false)}</div>
+    <div class="tlabel" style="margin-top:20px">${ic("timer")} Fastest Dead &amp; Injured cracks</div>
+    ${st.crack.length?st.crack.slice(0,8).map((c,k)=>`<div class="lb"><span class="r">${k<3?ic("medal","g"+(k+1)):k+1}</span><div class="t">${c.mine?"You":esc(c.name)}<small>${c.guesses} guess${c.guesses===1?"":"es"}${c.hints?" · "+c.hints+" hint"+(c.hints>1?"s":""):""} · ${new Date(c.at).toLocaleDateString(undefined,{day:"numeric",month:"short"})}</small></div><b>${fmtMs(c.ms)}</b></div>`).join(""):'<p class="mut" style="font-size:14px">No cracks yet — play Dead &amp; Injured.</p>'}`}},
+  hint(){const X=`<button class="x" data-x="close" aria-label="Close">${ic("x")}</button>`;
+    return{h:`<div class="grab"></div><div class="sh"><h3>${ic("lightbulb")} Buy a hint</h3>${X}</div><p class="mut" style="margin:-6px 0 14px;font-size:14px">You’ll learn <b style="color:var(--ink)">one digit that’s in ${PN(1-G.idx)}’s code</b> (not where it goes). The price: you owe them a forfeit. Pick it:</p>
+    <div class="stakes">${STAKES.map(([e,t])=>`<button class="stake${modal.v===t?" sel":""}" data-hstake="${esc(t)}"><span>${ic(e)}</span>${esc(t)}</button>`).join("")}</div><button class="btn" data-a="hintbuy">Buy hint · owe ${esc(modal.v)}</button>`}},
+  install(){const X=`<button class="x" data-x="close" aria-label="Close">${ic("x")}</button>`,why=modal.why==="push"?`<p class="mut" style="margin:-6px 0 14px;font-size:14px">On iPhone, notifications only work once Bored Together is on your home screen.</p>`:"";
+    const steps=isIOS?`<ol class="steps"><li>Open this page in <b>Safari</b>.</li><li>Tap the <b>Share</b> button <b>${ic("share")}</b> at the bottom.</li><li>Scroll and tap <b>Add to Home Screen</b>, then <b>Add</b>.</li><li>Open <b>Bored Together</b> from your home screen and join with the same name — you’ll be in your seat. Then Menu → <b>Notifications</b>.</li></ol>`
+      :`<ol class="steps"><li>Open the browser menu <b>${ic("ellipsis-vertical")}</b>.</li><li>Tap <b>Install app</b> or <b>Add to Home screen</b>.</li><li>Open it from your home screen, then Menu → <b>Notifications</b>.</li></ol>`;
+    return{h:`<div class="grab"></div><div class="sh"><h3>${ic("smartphone")} Install Bored Together</h3>${X}</div>${why}${steps}<button class="btn" data-x="close">Got it</button>`}}
+};
+const XA={chat(){const l=$("#clist");if(l)l.scrollTop=l.scrollHeight;chatSig=chatKey();bindComposer();markRead()},spotify(){const i=$("#spq");if(!i)return;i.addEventListener("input",()=>spQuery=i.value);i.addEventListener("keydown",e=>{if(e.key==="Enter"){e.preventDefault();spSearch()}})}};
+async function spSearch(){const q=($("#spq")||{}).value||spQuery;spQuery=q;if(!q.trim())return;const r=await api("spotsearch",{q});if(r){spResults=r.tracks||[];const e=$("#spres");if(e)e.innerHTML=spResHTML()||'<p class="mut" style="font-size:13px">No results.</p>'}}
+
+function upload(f){
+  if(f.size>25*1024*1024)return toast("Songs can be up to 25 MB.");
+  const ext=(f.name.split(".").pop()||"").toLowerCase(),type=f.type||{mp3:"audio/mpeg",m4a:"audio/mp4",aac:"audio/aac",wav:"audio/wav"}[ext]||"";
+  if(!type)return toast("Use an MP3, M4A, AAC or WAV file.");
+  const x=new XMLHttpRequest(),b=()=>$("#uplbtn");x.open("POST","/api/upload?"+new URLSearchParams({...S,title:f.name}));x.setRequestHeader("Content-Type",type);
+  x.upload.onprogress=e=>{if(e.lengthComputable&&b())b().textContent="Uploading "+Math.round(e.loaded/e.total*100)+"%…"};
+  x.onload=()=>{let j={};try{j=JSON.parse(x.responseText)}catch(e){}if(x.status>=400){toast(j.error||"Upload failed.");if(b())b().innerHTML=ic("plus")+" Add a song";return}toast("Added for both of you","music");sfx.bet();if(b())b().innerHTML=ic("plus")+" Add a song"};
+  x.onerror=()=>{toast("Upload failed — check your connection.");if(b())b().innerHTML=ic("plus")+" Add a song"};x.send(f);
+}
+
+async function extraClick(e,T){let x;
+  if(x=T("[data-unup]")){e.stopPropagation();await api("unupload",{id:x.dataset.unup});return true}
+  if(x=T("[data-rx]")){api("react",{e:x.dataset.rx});return true}
+  if(x=T("[data-vplay]")){playVoice(x.dataset.vplay);return true}
+  if(x=T("[data-lvl]")){await act({t:"level",level:x.dataset.lvl});return true}
+  if(x=T("[data-tod]")){const t=x.dataset.tod;if(t==="answer"){await todSend();return true}
+    await act(t==="truth"||t==="dare"?{t:"draw",kind:t}:t==="live"?{t:"answer",live:true}:{t});if(t==="done"||t==="live")sfx.lock();return true}
+  if(x=T("[data-hstake]")){modal.v=x.dataset.hstake;sfx.pop();drawM();return true}
+  if(x=T("[data-spuri]")){const r=await api("spot",{t:"uri",uri:x.dataset.spuri});if(r)toast("Playing for both of you","headphones");return true}
+  if(x=T("[data-spseek]")){const sp=G.spotify;if(!sp.track)return true;const r=x.getBoundingClientRect();api("spot",{t:"seek",pos:Math.max(0,Math.min(1,(e.clientX-r.left)/r.width))*sp.track.dur});return true}
+  if(x=T("[data-sp]")){const t=x.dataset.sp,sp=G.spotify;
+    if(t==="search"){spSearch();return true}
+    if(t==="toggle"){api("spot",{t:sp.playing?"pause":"play"});return true}
+    if(t==="start"||t==="dj"){if(await api("spot",{t})){au.pause();toast(t==="dj"?"You’re on the aux":"Listening together — press play on Spotify",t==="dj"?"disc-3":"headphones")}return true}
+    const r=await api("spot",{t});if(r&&t==="unlink")toast("Spotify disconnected.");return true}
+  if(x=T("[data-spn]")){const v=x.dataset.spn;
+    if(v==="go"){LS.set("ch_spnew",1);if(S&&G&&G.spotify)openM({k:"spotify"});else{closeM();toast("Join your room, then open Wavelength from the menu","headphones")}return true}
+    modal.back=v==="-1";modal.i+=+v;sfx.pop();drawM();return true}
+  if(!(x=T("[data-a]")))return false;
+  switch(x.dataset.a){
+    case "tray":trayOpen=!trayOpen;if(trayOpen&&G.voices[0])LS.set("ch_vseen_"+G.code,(G.voices.find(v=>!v.mine)||{}).id||"");dock();return true;
+    case "nudge":if(await api("nudge")){toast("Nudge sent","vibrate");buzz(40)}return true;
+    case "rec":rec?recStop():recStart();return true;
+    case "reccancel":recStop(true);toast("Cancelled.");return true;
+    case "vbx":$("#vb").innerHTML="";return true;
+    case "spotify":openM({k:"spotify"});return true;
+    case "spnew":openM({k:"spnew",i:0});return true;
+    case "chat":vb0();openM({k:"chat"});return true;
+    case "csend":chatSend();return true;
+    case "todrec":rec?recStop():recStart("tod");return true;
+    case "crx":{crxOpen=!crxOpen;const x=layer.querySelector(".crx"),c=$("#ccomp");if(x)x.remove();if(crxOpen&&c)c.insertAdjacentHTML("beforebegin",`<div class="crx">${REACT.map(e=>`<button data-rx="${e}">${e}</button>`).join("")}</div>`);return true}
+    case "stats":openM({k:"stats"});return true;
+    case "install":doInstall();return true;
+    case "pushtoggle":await pushToggle();if(modal&&modal.k==="menu")drawM();return true;
+    case "upload":$("#upf").click();return true;
+    case "hintopen":openM({k:"hint",v:STAKES[0][1]});return true;
+    case "hintbuy":{const r=await act({t:"hint",stake:modal.v});if(r){closeM();toast(r.digit+" is in their code","lightbulb");sfx.lock()}return true}
+  }
+  return false;
+}
+
+function bootExtras(){
+  if("serviceWorker" in navigator)navigator.serviceWorker.register("/sw.js").catch(()=>{});
+  addEventListener("beforeinstallprompt",e=>{e.preventDefault();deferredPrompt=e});
+  $("#upf").addEventListener("change",e=>{const f=e.target.files[0];e.target.value="";if(f&&S)upload(f)});
+  document.addEventListener("visibilitychange",()=>{if(!S)return;const b=JSON.stringify({...S,hidden:document.hidden});
+    if(document.hidden&&navigator.sendBeacon)navigator.sendBeacon("/api/vis",new Blob([b],{type:"application/json"}));else fetch("/api/vis",{method:"POST",headers:{"Content-Type":"application/json"},body:b}).catch(()=>{})});
+  if("mediaSession" in navigator)try{const M=navigator.mediaSession;M.setActionHandler("play",()=>{if(au.paused)mu("toggle")});M.setActionHandler("pause",()=>{if(!au.paused)mu("toggle")});
+    M.setActionHandler("nexttrack",()=>mu("next"));M.setActionHandler("previoustrack",()=>mu("prev"));M.setActionHandler("seekto",d=>{au.currentTime=d.seekTime;api("music",{t:"seek",pos:d.seekTime})})}catch(e){}
+  const q=new URLSearchParams(location.search),sp=q.get("sp");
+  if(sp){const M={ok:"Spotify connected",denied:"Spotify login was cancelled.",notlisted:"That Spotify account isn’t on the app’s User Management list yet — add its email in the Spotify dashboard.",expired:"Your session expired — join the room again, then connect.",off:"Spotify isn’t set up on the server yet.",err:"Spotify login failed — try again."};
+    setTimeout(()=>toast(M[sp]||M.err),600);if(sp==="ok"&&S)spOpenAfter=true;q.delete("sp");history.replaceState(null,"",location.pathname+(q.toString()?"?"+q:""))}
+  setInterval(()=>{const c=$("#clock");if(c)c.textContent=fmtMs(Date.now()+skew-+c.dataset.start);
+    const sp=G&&G.spotify;if(sp&&sp.on&&sp.track){const pos=spPos(sp),pc=sp.track.dur?pos/sp.track.dur*100:0,a=$("#spdp"),k=$("#spk"),t=$("#spt");if(a)a.style.width=pc+"%";if(k)k.style.width=pc+"%";if(t)t.textContent=fmtMs(pos)}
+    if(trayOpen&&!rec)renderTray()},1000);
+}
+
 // ---------- screens
 function bar(){
-  return `<header class="bar"><span class="mark">BORED TOGETHER</span><span class="tools">${G?`<button class="code" data-a="copy" aria-label="Copy room code"><small>ROOM</small>${G.code}</button><button class="ic q" data-how="${G.game||"app"}" aria-label="How to play">?</button><button class="ic" data-a="menu" aria-label="Room menu" style="font-size:20px">⋯</button>`
-   :`<button class="ic q" data-a="tour" aria-label="How it works">?</button><button class="ic${muted?" off":""}" data-a="mute" aria-label="Toggle sound">♪</button>`}</span></header>${conn?"":'<p class="wait">Reconnecting…</p>'}`;
+  return `<header class="bar"><span class="mark">BORED TOGETHER</span><span class="tools">${G?`<button class="code" data-a="copy" aria-label="Copy room code"><small>ROOM</small>${G.code}</button><button class="ic q" data-how="${G.game||"app"}" aria-label="How to play">?</button><button class="ic" data-a="menu" aria-label="Room menu" style="font-size:20px">${ic("ellipsis")}</button>`
+   :`<button class="ic q" data-a="tour" aria-label="How it works">?</button><button class="ic${muted?" off":""}" data-a="mute" aria-label="Toggle sound">${ic(muted?"volume-x":"volume-2")}</button>`}</span></header>${conn?"":'<p class="wait">Reconnecting…</p>'}`;
 }
 function strip(){
   const me=G.idx,o=1-me,s=G.st;
@@ -585,33 +1121,36 @@ function home(){
   app.innerHTML=bar()+`<section class="hero">
   <h1>Bored? Same. <em>Let’s play.</em></h1><p>A private game room for the two of you. Play, bet, vibe to music, see who knows who.</p></section>
   <section class="form"><div class="field"><label for="n">Your name</label><input id="n" maxlength="16" autocomplete="off" placeholder="e.g. Ada" value="${esc(LS.get("ch_name",""))}"></div>
-  <div class="field"><label>Your avatar</label><div class="avrow">${AVATARS.map(a=>`<button class="avpick${a===myAv?" sel":""}" data-av="${a}">${a}</button>`).join("")}</div></div>
+  <div class="field"><label>Your avatar</label><div class="avrow">${AVATARS.map(a=>`<button class="avpick${a===myAv?" sel":""}" data-av="${a}" aria-label="Avatar ${a}">${avImg(a)}</button>`).join("")}</div></div>
   <div class="resume" id="resume"></div>
   <button class="btn" data-a="create">Create a room</button>
   <div class="or">or join</div>
   <div class="join"><div class="field"><label for="j">Room code</label><input id="j" maxlength="5" autocomplete="off" autocapitalize="characters" placeholder="•••••" value="${esc((new URLSearchParams(location.search).get("c")||"").toUpperCase())}"></div><button data-a="join">Join</button></div>
-  <button class="ghost" data-a="tour">✨ How does this work?</button></section>`;
+  <button class="ghost" data-a="tour">${ic("sparkles")} How does this work?</button></section>`;
   drawResume();const n=$("#n");n.addEventListener("input",()=>{clearTimeout(home.t);home.t=setTimeout(whoami,450)});
   dock();
 }
-function drawResume(){const e=$("#resume");if(!e)return;e.innerHTML=resumeList.map(r=>`<button class="rs" data-resume="${esc(r.code)}"><span style="font-size:22px">↩️</span><span><b>Continue in room ${esc(r.code)}</b><small>${r.partner?"with "+esc(r.partner):"waiting for your partner"} · same seat, same score</small></span><span class="go">→</span></button>`).join("")}
+function drawResume(){const e=$("#resume");if(!e)return;e.innerHTML=resumeList.map(r=>`<button class="rs" data-resume="${esc(r.code)}"><span style="font-size:22px;color:var(--gold);display:grid">${ic("undo-2")}</span><span><b>Continue in room ${esc(r.code)}</b><small>${r.partner?"with "+esc(r.partner):"waiting for your partner"} · same seat, same score</small></span><span class="go">${ic("arrow-right")}</span></button>`).join("")}
 async function whoami(){const n=$("#n");if(!n)return;const name=n.value.trim();if(!name){resumeList=[];return drawResume()}
   try{const r=await fetch("/api/whoami",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({name})});const j=await r.json();resumeList=j.rooms||[];drawResume()}catch(e){}}
-function waiting(){return `<section style="margin:auto 0"><p class="eyebrow">Waiting for them to join<span class="dots"><i></i><i></i><i></i></span></p><div class="big-code">${[...G.code].map((c,i)=>`<span class="codeltr" style="animation-delay:${.15+i*.08}s">${c}</span>`).join("")}</div><p class="wait" style="padding-top:0">Send the invite, or give them this code. Put some music on while you wait 🎧</p><button class="btn gold" data-a="share">Send invite</button><div class="foot"><button class="ghost" data-a="avatar">${esc(myAv)} Change avatar</button><button class="ghost" data-m="leave">🚪 Exit room</button></div></section>`}
+function waiting(){return `<section style="margin:auto 0"><p class="eyebrow">Waiting for them to join<span class="dots"><i></i><i></i><i></i></span></p><div class="big-code">${[...G.code].map((c,i)=>`<span class="codeltr" style="animation-delay:${.15+i*.08}s">${c}</span>`).join("")}</div><p class="wait" style="padding-top:0">Send the invite, or give them this code. Put some music on while you wait.</p><button class="btn gold" data-a="share">Send invite</button><div class="foot"><button class="ghost" data-a="avatar">${avImg(myAv,"in")} Change avatar</button><button class="ghost" data-m="leave">${ic("log-out")} Exit room</button></div></section>`}
 function hub(){
   const ious=G.ious||[],p=partner(),host=G.host===G.me;
-  return `<div class="sect"><p class="eyebrow">What are we playing?</p><button class="howbtn" data-how="app">? Basics</button></div><div class="hub">${GAMES.map(([id,t,d,,e])=>`<div class="gmrow"><button class="gm" data-g="${id}"><span class="no">${e}</span><span class="tx"><b>${esc(t)}</b><small>${esc(d)}</small></span><span class="go">→</span></button><button class="gmhow" data-how="${id}" aria-label="How to play ${esc(t)}">?</button></div>`).join("")}</div>
-  ${ious.length?`<div class="sect"><p class="eyebrow">💞 Who owes who</p></div>${ious.map(o=>`<div class="iou${o.done?" done":""}"><span style="font-size:20px">${stakeEmoji(o.stake)}</span><div class="t">${o.iWon?`${esc(o.loserName)} owes <b>you</b> ${esc(o.stake)}`:`<b>You</b> owe ${esc(o.winnerName)} ${esc(o.stake)}`}<small>Won at ${esc((GAMES.find(g=>g[0]===o.game)||["","a game"])[1])}</small></div><button data-iou="${o.id}">${o.done?"Undo":"Paid ✓"}</button></div>`).join("")}`:""}
-  <div class="foot">${host&&p?`<button class="ghost" data-m="kick">👋 Remove ${esc(p.name)}</button>`:""}<button class="ghost" data-m="leave">🚪 Exit room</button></div>`;
+  return `<div class="sect"><p class="eyebrow">What are we playing?</p><button class="howbtn" data-how="app">? Basics</button></div><div class="hub">${GAMES.map(([id,t,d,,e])=>`<div class="gmrow"><button class="gm" data-g="${id}"><span class="no">${ic(e)}</span><span class="tx"><b>${esc(t)}</b><small>${esc(d)}</small></span><span class="go">${ic("arrow-right")}</span></button><button class="gmhow" data-how="${id}" aria-label="How to play ${esc(t)}">?</button></div>`).join("")}</div>
+  ${ious.length?`<div class="sect"><p class="eyebrow">${ic("heart")} Who owes who</p></div>${ious.map(o=>`<div class="iou${o.done?" done":""}"><span style="font-size:20px;color:var(--gold);display:grid">${stakeEmoji(o.stake)}</span><div class="t">${o.iWon?`${esc(o.loserName)} owes <b>you</b> ${esc(o.stake)}`:`<b>You</b> owe ${esc(o.winnerName)} ${esc(o.stake)}`}<small>Won at ${esc((GAMES.find(g=>g[0]===o.game)||["","a game"])[1])}</small></div><button data-iou="${o.id}">${o.done?"Undo":"Paid ✓"}</button></div>`).join("")}`:""}
+  <div class="trow2" style="margin-top:18px"><button data-a="chat">${ic("message-circle")} Chat${G.chatUnread?` · ${G.chatUnread}`:""}</button><button data-a="stats">${ic("chart-column")} Stats</button><button data-a="spotify">${spLogo()} Wavelength</button></div>
+  <div class="foot">${host&&p?`<button class="ghost" data-m="kick">${ic("user-x")} Remove ${esc(p.name)}</button>`:""}<button class="ghost" data-m="leave">${ic("log-out")} Exit room</button></div>`;
 }
 function render(){
+  const ae=document.activeElement,keepTod=ae&&ae.id==="todin"?[ae.selectionStart,ae.selectionEnd]:null;
   dock();
   if(!S)return home();
   if(!G){app.innerHTML=bar()+`<p class="wait">Connecting…</p>`;return}
   const g=GAMES.find(x=>x[0]===G.game),two=G.players.length===2;
-  const body=!two?waiting():!g?hub():ghead(g[0])+(g[0]==="wyr"?"":betBar())+g[3]();
+  const body=!two?waiting():!g?hub():ghead(g[0])+(g[0]==="wyr"||g[0]==="tod"?"":betBar())+g[3]();
   app.innerHTML=bar()+(two?strip():"")+(two&&!g?'<div style="height:6px"></div>':"")+body+(g&&two?`<button class="ghost" style="margin-top:auto" data-a="menu2">← All games</button>`:"");
   pop=-1;
+  const ti=$("#todin");if(ti){growTod(ti);if(keepTod){ti.focus();try{ti.setSelectionRange(...keepTod)}catch(e){}}}
   const sc=G.scores.join("-");if(lastSc&&sc!==lastSc)app.querySelectorAll(".sc b").forEach(b=>b.classList.add("bump"));lastSc=sc;
   const tk=G.game+"|"+(G.st&&G.st.turn)+"|"+(G.st&&G.st.turn===G.idx);if(lastTurn&&tk!==lastTurn&&tk.endsWith("true"))app.querySelector(".status.me")?.classList.add("ping");lastTurn=tk;
   const fin=!!app.querySelector(".fin");if(fin&&!lastFin){app.querySelector(".fin").classList.add("ta");const w=G.st&&G.st.winner;if(w!=null&&w>=0&&w!==G.idx)sfx.lose()}lastFin=fin;
@@ -623,7 +1162,7 @@ function render(){
 const canType=()=>!modal&&G&&G.game==="code"&&G.st&&(G.st.phase==="set"||(G.st.phase==="play"&&G.st.turn===G.idx));
 async function submit(){
   if(entry.length<4)return;const s=G.st;let r;
-  if(s.phase==="set"){r=await act({t:"secret",secret:entry});if(r){toast("PIN locked in 🔐");sfx.lock();reveal=false}}
+  if(s.phase==="set"){r=await act({t:"secret",secret:entry});if(r){toast("PIN locked in","lock-keyhole");sfx.lock();reveal=false}}
   else r=await act({t:"guess",guess:entry});
   if(!r)return shake();entry="";gtab="mine";render();
 }
@@ -639,12 +1178,13 @@ async function enter(path,b){
   LS.set("ch_name",n);const r=await api(path,{...b,name:n,avatar:myAv});
   if(r){S={code:r.code,pid:r.pid,token:r.token};LS.set("ch",S);lastScore=null;resumeList=[];if(r.avatar){myAv=r.avatar;LS.set("ch_av",myAv)}history.replaceState(null,"",location.pathname);connect();if(r.rejoined)toast("Welcome back, "+r.name+" — you’re in your seat.")}
 }
-document.addEventListener("pointerdown",()=>{ctx();wire(true)});
-document.addEventListener("visibilitychange",()=>{if(!document.hidden&&ac&&ac.state!=="running")try{ac.resume()}catch(e){}});
+["touchend","click"].forEach(ev=>document.addEventListener(ev,unlock,{capture:true,passive:true}));
+document.addEventListener("visibilitychange",()=>{if(!document.hidden&&ac&&ac.state!=="running")ac.resume().then(onAcState).catch(onAcState)});
 document.addEventListener("click",async e=>{
   const T=s=>e.target.closest(s);let x;
-  if(x=T("[data-x]")){if(modal&&modal.k==="tour")LS.set("ch_tour",1);return closeM()}
-  if(x=T("[data-tour]")){const v=x.dataset.tour;if(v==="done"){LS.set("ch_tour",1);return closeM()}modal.back=v==="-1";modal.i+=+v;sfx.pop();return drawM()}
+  if(await extraClick(e,T))return;
+  if(x=T("[data-x]")){const k=modal&&modal.k;if(k==="tour")LS.set("ch_tour",1);if(k==="spnew")LS.set("ch_spnew",1);closeM();if(k==="tour")maybeSpNew();return}
+  if(x=T("[data-tour]")){const v=x.dataset.tour;if(v==="done"){LS.set("ch_tour",1);closeM();return maybeSpNew()}modal.back=v==="-1";modal.i+=+v;sfx.pop();return drawM()}
   if(x=T("[data-how]"))return openM({k:"how",g:x.dataset.how});
   if(x=T("[data-howtab]")){modal.g=x.dataset.howtab;drawM();layer.querySelector(".sheet").scrollTop=0;return}
   if(x=T("[data-av]")){myAv=x.dataset.av;LS.set("ch_av",myAv);sfx.pop();if(S&&G){api("profile",{avatar:myAv});closeM()}else layer.innerHTML?drawM():document.querySelectorAll(".avrow .avpick").forEach(b=>b.classList.toggle("sel",b.dataset.av===myAv));return}
@@ -672,12 +1212,12 @@ document.addEventListener("click",async e=>{
     case "menu2":return void await api("menu");
     case "tour":return openM({k:"tour",i:0});
     case "avatar":return openM({k:"avatar"});
-    case "musicopen":wire(true);return openM({k:"music"});
-    case "tapin":ctx();wire(true);syncMusic();playLocal(true);return;
+    case "musicopen":unlock();return openM({k:"music"});
+    case "tapin":unlock();syncMusic();playLocal(true);return;
     case "mmute":musicMuted=!musicMuted;LS.set("ch_mm",musicMuted);applyMM();x.classList.toggle("on",!musicMuted);return;
     case "seek":{const r=x.getBoundingClientRect(),d=au.duration;if(!isFinite(d))return;const pos=Math.max(0,Math.min(1,(e.clientX-r.left)/r.width))*d;au.currentTime=pos;return void api("music",{t:"seek",pos})}
     case "betopen":return openM({k:"bet",v:STAKES[0][1]});
-    case "betsend":{const v=(($("#stk")&&$("#stk").value.trim())||modal.v||"").trim();if(!v)return toast("Pick or write a stake.");const r=await api("bet",{t:"offer",stake:v});if(r){sfx.bet();closeM();toast("Bet sent 💞")}return}
+    case "betsend":{const v=(($("#stk")&&$("#stk").value.trim())||modal.v||"").trim();if(!v)return toast("Pick or write a stake.");const r=await api("bet",{t:"offer",stake:v});if(r){sfx.bet();closeM();toast("Bet sent","heart")}return}
     case "rematch":entry="";return void await api("rematch");
     case "next":return void await act({t:"next"});
     case "reveal":reveal=!reveal;return render();
@@ -692,10 +1232,25 @@ document.addEventListener("click",async e=>{
   }
 });
 document.addEventListener("keydown",e=>{
-  if(e.key==="Escape"&&modal){if(modal.k==="tour")LS.set("ch_tour",1);return closeM()}
-  if(e.target.tagName==="INPUT"||e.metaKey||e.ctrlKey)return;
+  if(e.key==="Escape"&&modal){const k=modal.k;if(k==="tour")LS.set("ch_tour",1);if(k==="spnew")LS.set("ch_spnew",1);closeM();if(k==="tour")maybeSpNew();return}
+  if(e.target.id==="todin"){if(e.key==="Enter"&&!e.shiftKey&&!e.isComposing){e.preventDefault();todSend()}return}
+  if(e.target.tagName==="INPUT"||e.target.tagName==="TEXTAREA"||e.metaKey||e.ctrlKey)return;
   if(/^\d$/.test(e.key))press(e.key);else if(e.key==="Backspace")press("back");else if(e.key==="Enter")press("ok");
 });
+document.addEventListener("visibilitychange",()=>{if(!document.hidden)markRead()});
+// Stream closed: ask the server whether our seat still exists. Gone → home screen; server unreachable (restart, deploy, bad signal) → keep trying.
+async function checkSeat(){if(!S||unloading)return;
+  try{const r=await fetch("/api/vis",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({...S,hidden:document.hidden})});
+    if(r.ok)return void setTimeout(()=>{if(S&&!unloading)connect()},600);
+    if(r.status>=400&&r.status<500)return endSession("That room has closed.")}catch(e){}
+  setTimeout(checkSeat,3000)}
+function growTod(t){t.style.height="44px";t.style.height=Math.min(120,t.scrollHeight+2)+"px"}
+document.addEventListener("input",e=>{if(e.target.id==="todin"){todDraft=e.target.value;growTod(e.target)}});
+let unloading=false;addEventListener("pagehide",e=>{if(e.persisted)return;unloading=true;if(es){es.onerror=null;es.close()}});
+addEventListener("pageshow",e=>{if(e.persisted&&S){unloading=false;connect()}});
+bootExtras();
+ambient();
 render();if(S)connect();else whoami();
-if(!LS.get("ch_tour",0))setTimeout(()=>openM({k:"tour",i:0}),500);
+function maybeSpNew(d=420){if(!LS.get("ch_spnew",0))setTimeout(()=>{if(!modal)openM({k:"spnew",i:0})},d)}
+if(!LS.get("ch_tour",0))setTimeout(()=>openM({k:"tour",i:0}),500);else maybeSpNew(700);
 </script></body></html>
