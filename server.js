@@ -15,7 +15,7 @@ const TRACKS = [
   { title: "No Bad Grades", artist: "Young Roddo", src: "/music/no-bad-grades.m4a", file: "no-bad-grades.m4a" }
 ];
 const AVATARS = ["😎","🦁","🐼","🦊","🐯","🐸","🦄","🐙","🌸","🔥","💎","👑","🍓","🎧","🌙","🐻","🐰","🦋","🍒","⚡"];
-const GNAME = { code: "Dead & Injured", c4: "Connect Four", ttt: "Tic-Tac-Toe", wyr: "Would You Rather", know: "Know Me", tod: "Truth or Dare" };
+const GNAME = { code: "Dead & Injured", c4: "Connect Four", ttt: "Tic-Tac-Toe", bingo: "Bingo", ludo: "Naija Ludo", whot: "Whot", wyr: "Would You Rather", know: "Know Me", tod: "Truth or Dare" };
 const REACT = ["❤️","😘","😂","🔥","😭","👀","🥺","💃","🥰","😈"];
 
 const rid = () => crypto.randomBytes(8).toString("hex");
@@ -57,6 +57,55 @@ function fresh(r, key, deck, n) {
 }
 
 function todNext(s) { s.card = null; s.kind = null; s.answer = null; s.n++; s.turn = 1 - s.turn; if (s.n >= (s.total || 10)) s.over = true; }
+
+// Bingo: a 5×5 card of 1–25. Rows, columns and both diagonals are the 12 lines; 5 lines = B-I-N-G-O.
+const BINGO_LINES = [...[0, 1, 2, 3, 4].map(r => [0, 1, 2, 3, 4].map(c => r * 5 + c)), ...[0, 1, 2, 3, 4].map(c => [0, 1, 2, 3, 4].map(r => r * 5 + c)), [0, 6, 12, 18, 24], [4, 8, 12, 16, 20]];
+const bingoCard = () => shuffle(Array.from({ length: 25 }, (_, k) => k + 1));
+function bingoLines(card, called) {
+  const ids = BINGO_LINES.map((l, id) => l.every(k => called.includes(card[k])) ? id : -1).filter(id => id >= 0);
+  return { n: ids.length, ids, cells: [...new Set(ids.flatMap(id => BINGO_LINES[id]))] };
+}
+
+// ---------- Naija Ludo
+// Seed position: -1 = in the house, 0–50 = squares along the track from your start, 51–55 = your home column, 56 = home.
+const LUDO_START = [0, 26], LUDO_SAFE = [0, 8, 13, 21, 26, 34, 39, 47];
+const ludoCell = (p, pos) => pos >= 0 && pos <= 50 ? (LUDO_START[p] + pos) % 52 : -1;
+function ludoCan(s, p, k, d) { const pos = s.seeds[p][k]; if (pos === 56) return false; if (pos < 0) return d === 6; return pos + d <= 56; }
+const ludoAny = (s, p) => s.left.some(d => [0, 1, 2, 3].some(k => ludoCan(s, p, k, d)));
+function ludoEnd(s) { // called after each move: finish the turn once no die can be used
+  if (s.left.length && ludoAny(s, s.turn)) return;
+  const dbl = s.dice[0] === 6 && s.dice[1] === 6;
+  s.left = []; s.rolled = false;
+  if (dbl) s.again = true; else { s.again = false; s.turn = 1 - s.turn; }
+}
+
+// ---------- Naija Whot: 54 cards. Specials: 1 hold on, 2 pick two, 5 pick three, 8 suspension, 14 general market, 20 whot.
+const WHOT_SHAPES = { circle: [1, 2, 3, 4, 5, 7, 8, 10, 11, 12, 13, 14], triangle: [1, 2, 3, 4, 5, 7, 8, 10, 11, 12, 13, 14],
+  cross: [1, 2, 3, 5, 7, 10, 11, 13, 14], square: [1, 2, 3, 5, 7, 10, 11, 13, 14], star: [1, 2, 3, 4, 5, 7, 8] };
+const WHOT_SPECIAL = [1, 2, 5, 8, 14, 20];
+const whotDeck = () => shuffle([...Object.entries(WHOT_SHAPES).flatMap(([sh, ns]) => ns.map(n => sh + ":" + n)), ...Array(5).fill("whot:20")]);
+const wc = c => { const [sh, n] = c.split(":"); return { s: sh, n: +n }; };
+function whotDraw(s, p, n) {
+  let got = 0;
+  for (; got < n; got++) {
+    if (!s.market.length) break;
+    s.hands[p].push(s.market.pop());
+  }
+  return got;
+}
+function whotMarketEnd(s) { // rulebook §11: market finished → stop, count, lowest total wins (stars double)
+  if (s.market.length || s.winner != null) return false;
+  s.count = [whotScore(s.hands[0]), whotScore(s.hands[1])];
+  s.winner = s.count[0] === s.count[1] ? -1 : s.count[0] < s.count[1] ? 0 : 1; return true;
+}
+const whotScore = h => h.reduce((a, c) => { const x = wc(c); return a + (x.s === "star" ? x.n * 2 : x.n); }, 0);
+function whotOk(s, card) {
+  const x = wc(card), t = wc(s.pile[s.pile.length - 1]);
+  if (s.pick) return x.n === s.pick.num;
+  if (x.s === "whot") return true;
+  if (s.want) return x.s === s.want;
+  return x.s === t.s || x.n === t.n;
+}
 
 const GAMES = {
   code: {
@@ -103,6 +152,122 @@ const GAMES = {
       const c = +b.cell; if (!(c >= 0 && c < 9) || s.board[c] != null) throw "Pick an empty square.";
       s.board[c] = i; s.line = lineWin(s.board, 3, 3, 3);
       if (s.line) s.winner = i; else if (s.board.every(x => x != null)) s.winner = -1; else s.turn = 1 - i;
+    }
+  },
+  bingo: {
+    init: r => ({ phase: "set", cards: [bingoCard(), bingoCard()], ready: [false, false], turn: r.round % 2, called: [], lastBy: null, winner: null }),
+    view: (s, i) => {
+      const mine = bingoLines(s.cards[i], s.called), theirs = bingoLines(s.cards[1 - i], s.called);
+      return { phase: s.phase, card: s.cards[i], ready: s.ready, turn: s.turn, called: s.called, lastBy: s.lastBy, winner: s.winner,
+        lines: mine.n, cells: mine.cells, lineIds: mine.ids, theirLines: theirs.n, theirLineIds: s.winner != null ? theirs.ids : null, theirCard: s.winner != null ? s.cards[1 - i] : null, theirCells: s.winner != null ? theirs.cells : null };
+    },
+    act(s, i, b) {
+      if (s.winner != null) throw "Game over — tap Play again.";
+      if (b.t === "shuffle") { if (s.phase !== "set" || s.ready[i]) throw "Your card is locked in."; s.cards[i] = bingoCard(); return; }
+      if (b.t === "arrange") { // your own layout: any order of 1–25
+        if (s.phase !== "set" || s.ready[i]) throw "Your card is locked in.";
+        const c = Array.isArray(b.card) ? b.card.map(Number) : [];
+        if (c.length !== 25 || new Set(c).size !== 25 || !c.every(n => Number.isInteger(n) && n >= 1 && n <= 25)) throw "Use each number 1–25 once.";
+        s.cards[i] = c; return;
+      }
+      if (b.t === "ready") { if (s.phase !== "set") return; s.ready[i] = true; if (s.ready[0] && s.ready[1]) s.phase = "play"; return; }
+      if (b.t === "call") {
+        if (s.phase !== "play") throw "Wait until you’re both ready.";
+        if (s.turn !== i) throw "It’s not your turn.";
+        const n = +b.n; if (!(Number.isInteger(n) && n >= 1 && n <= 25) || s.called.includes(n)) throw "Pick a number that hasn’t been called.";
+        s.called.push(n); s.lastBy = i;
+        const a = bingoLines(s.cards[i], s.called).n >= 5, o = bingoLines(s.cards[1 - i], s.called).n >= 5;
+        if (a && o) s.winner = -1; else if (a) s.winner = i; else if (o) s.winner = 1 - i; else s.turn = 1 - i;
+        if (s.winner != null) s.phase = "done";
+        return;
+      }
+      throw "Bad request.";
+    }
+  },
+  ludo: {
+    init: r => ({ seeds: [[-1, -1, -1, -1], [-1, -1, -1, -1]], turn: r.round % 2, dice: null, left: [], rolled: false, rolls: 0, again: false, last: null, winner: null }),
+    view: s => s,
+    act(s, i, b) {
+      if (s.winner != null) throw "Game over — tap Play again.";
+      if (s.turn !== i) throw "It’s not your turn.";
+      if (b.t === "roll") {
+        if (s.rolled) throw "Move a seed first.";
+        s.dice = [1 + crypto.randomInt(6), 1 + crypto.randomInt(6)]; s.left = [...s.dice]; s.rolled = true; s.rolls++; s.again = false;
+        s.last = { t: "roll", by: i, dice: s.dice, stuck: !ludoAny(s, i) };
+        if (s.last.stuck) ludoEnd(s);
+        return;
+      }
+      if (b.t === "move") {
+        if (!s.rolled) throw "Roll the dice first.";
+        const k = +b.k, d = +b.d, o = 1 - i;
+        if (!(k >= 0 && k < 4) || !s.left.includes(d) || !ludoCan(s, i, k, d)) throw "That seed can’t move that far.";
+        const from = s.seeds[i][k], to = from < 0 ? 0 : from + d;
+        s.seeds[i][k] = to; s.left.splice(s.left.indexOf(d), 1);
+        let kills = 0; const cell = ludoCell(i, to);
+        if (cell >= 0 && !LUDO_SAFE.includes(cell)) s.seeds[o].forEach((p, j) => { if (ludoCell(o, p) === cell) { s.seeds[o][j] = -1; kills++; } });
+        if (kills) s.seeds[i][k] = 56; // Naija rule: kill a seed and yours goes straight home
+        s.last = { t: "move", by: i, k, from, to: s.seeds[i][k], d, kills, n: s.rolls + ":" + s.left.length };
+        if (s.seeds[i].every(p => p === 56)) { s.winner = i; s.left = []; s.rolled = false; return; }
+        ludoEnd(s); return;
+      }
+      throw "Bad request.";
+    }
+  },
+  whot: {
+    init: r => {
+      const market = whotDeck(), hands = [[], []];
+      for (let k = 0; k < 5; k++) { hands[0].push(market.pop()); hands[1].push(market.pop()); }
+      const at = market.findIndex(c => !WHOT_SPECIAL.includes(wc(c).n)), top = market.splice(at, 1)[0];
+      return { market, pile: [top], hands, turn: r.round % 2, want: null, pick: null, last: null, moves: 0, winner: null, count: null, lc: null, pre: [false, false] };
+    },
+    view: (s, i) => {
+      const o = 1 - i, lc = s.lc || {};
+      return { hand: s.hands[i], theirCount: s.hands[o].length, top: s.pile[s.pile.length - 1], under: s.pile.slice(-4, -1), want: s.want, pick: s.pick,
+        turn: s.turn, market: s.market.length, last: s.last, moves: s.moves, winner: s.winner, count: s.count, theirHand: s.winner != null ? s.hands[o] : null,
+        mustSay: lc.p === i && !lc.said, saidMine: (lc.p === i && !!lc.said) || !!s.pre[i], preSaid: !!s.pre[i],
+        canCatch: lc.p === o && !lc.said && s.hands[o].length === 1, theirSaid: (lc.p === o && !!lc.said) || !!s.pre[o] };
+    },
+    act(s, i, b) {
+      if (s.winner != null) throw "Game over — tap Play again.";
+      const o = 1 - i;
+      if (b.t === "say") { // LAST CARD! — say it with two cards before you play, or right after you’re down to one
+        if (s.lc && s.lc.p === i && !s.lc.said) s.lc.said = true;
+        else if (s.hands[i].length === 2 && s.turn === i) s.pre[i] = true;
+        else throw "You can only say Last card when you’re about to have one card.";
+        s.moves++; s.last = { t: "say", by: i, n: s.moves }; return;
+      }
+      if (b.t === "catch") { // they forgot to say Last card: they pick two
+        if (!s.lc || s.lc.p !== o || s.lc.said || s.hands[o].length !== 1) throw "Nothing to catch.";
+        s.lc = null; s.moves++; const got = whotDraw(s, o, 2); s.last = { t: "caught", by: i, n: got, moves: s.moves }; whotMarketEnd(s); return;
+      }
+      if (s.turn !== i) throw "It’s not your turn.";
+      if (s.lc && s.lc.p === o) s.lc = null; // you played on without catching them — too late now
+      if (b.t === "play") {
+        const idx = (Array.isArray(b.c) ? b.c : [b.c]).map(Number);
+        if (!idx.length || new Set(idx).size !== idx.length || idx.some(k => s.hands[i][k] == null)) throw "Pick a card from your hand.";
+        const cards = idx.map(k => s.hands[i][k]), x = wc(cards[0]), m = cards.length;
+        if (!whotOk(s, cards[0])) throw s.pick ? `Pick ${s.pick.n} — or block with another ${s.pick.num}.` : s.want ? `They asked for ${s.want}. Play a ${s.want} or Whot — or go to market.` : "Match the shape or the number — or go to market.";
+        if (cards.some(c => wc(c).n !== x.n)) throw "You can only drop cards with the same number together.";
+        if (x.s === "whot" && !WHOT_SHAPES[b.want]) throw "Choose the shape you want.";
+        s.hands[i] = s.hands[i].filter((_, k) => !idx.includes(k)); s.pile.push(...cards); s.moves++;
+        s.want = x.s === "whot" ? b.want : null;
+        s.last = { t: "play", by: i, card: cards[m - 1], cards, want: s.want, n: s.moves };
+        if (!s.hands[i].length) { s.winner = i; s.last.check = true; return; }   // CHECK UP!
+        s.lc = s.hands[i].length === 1 ? { p: i, said: !!s.pre[i] } : null; s.pre[i] = false;
+        if (x.n === 1 || x.n === 8) s.last.again = true;                             // hold on / suspension: you go again
+        else if (x.n === 2 || x.n === 5) { s.pick = { n: (s.pick ? s.pick.n : 0) + m * (x.n === 2 ? 2 : 3), num: x.n }; s.turn = o; }
+        else if (x.n === 14) { whotDraw(s, o, m); s.last.again = true; whotMarketEnd(s); } // general market: they pick, you go again
+        else s.turn = o;
+        return;
+      }
+      if (b.t === "draw") {
+        s.moves++; s.pre[i] = false;
+        if (s.pick) { const got = whotDraw(s, i, s.pick.n); s.last = { t: "pick", by: i, n: got, need: s.pick.n, moves: s.moves }; s.pick = null; }
+        else { whotDraw(s, i, 1); s.last = { t: "draw", by: i, n: s.moves }; }
+        if (s.lc && s.lc.p === i) s.lc = null;
+        s.turn = o; whotMarketEnd(s); return;
+      }
+      throw "Bad request.";
     }
   },
   wyr: {
@@ -186,6 +351,7 @@ function fix(r) { // fill fields for rooms saved by older versions
   r.stats = r.stats || { wins: {}, rounds: 0, streak: { pid: null, n: 0 }, best: {}, crack: [], paid: {}, hints: {} };
   r.spot = r.spot || { on: false, dj: null, track: null, playing: false, pos: 0, at: 0, err: {} };
   r.spot.err = r.spot.err || {};
+  r.yt = r.yt || { on: false, cur: null, playing: false, pos: 0, at: 0, queue: [] };
 }
 process.on("SIGTERM", () => { saveNow(); process.exit(0); });
 process.on("SIGINT", () => { saveNow(); process.exit(0); });
@@ -287,7 +453,8 @@ function view(r, me) {
     spotify: { enabled: !!(SP.id && SP.secret), me: me.spotify ? { linked: true, name: me.spotify.name } : { linked: false },
       partner: other && other.spotify ? { linked: true, name: other.spotify.name } : { linked: false },
       on: sp.on, dj: sp.dj === me.id ? "me" : sp.dj ? "partner" : null, djName: sp.dj ? nm(sp.dj) : null, track: sp.track, playing: sp.playing, pos: sp.pos, at: sp.at,
-      err: sp.err[me.id] || null, partnerErr: other ? sp.err[other.id] || null : null } };
+      err: sp.err[me.id] || null, partnerErr: other ? sp.err[other.id] || null : null, insync: !!(sp.on && other && other.spotify && sp.okAt && Date.now() - sp.okAt < 12000) },
+    yt: ytView(r, me) };
 }
 function push(r) { r.at = Date.now(); for (const p of r.players) for (const res of p.res) res.write(`data: ${JSON.stringify(view(r, p))}\n\n`); save(); }
 function fx(r, to, o) { for (const p of r.players) if (!to || to === p) for (const res of p.res) res.write(`event: fx\ndata: ${JSON.stringify(o)}\n\n`); }
@@ -401,7 +568,7 @@ const actions = {
   nudge(b, r, p) { const o = other(r, p); if (!o) throw "Nobody to nudge yet."; fx(r, o, { t: "nudge", by: p.id, name: p.name }); notify(r, o, "💞 " + p.name + " is thinking of you", "Come play?", "nudge", true); },
   music(b, r, p) {
     const m = r.music, n = trackList(r).length, pos = Math.max(0, +b.pos || 0);
-    if (b.t === "play") { const t = Number.isInteger(b.track) ? b.track : m.track; if (t < 0 || t >= n) throw "No such song."; r.music = { track: t, playing: true, pos, at: Date.now(), by: p.id }; if (r.spot.on) { r.spot.on = false; } }
+    if (b.t === "play") { const t = Number.isInteger(b.track) ? b.track : m.track; if (t < 0 || t >= n) throw "No such song."; r.music = { track: t, playing: true, pos, at: Date.now(), by: p.id }; if (r.spot.on) { r.spot.on = false; } ytPause(r); }
     else if (b.t === "pause") r.music = { ...m, playing: false, pos, at: Date.now(), by: p.id };
     else if (b.t === "seek") r.music = { ...m, pos, at: Date.now(), by: p.id };
     else if (b.t === "next") { if (b.from != null && b.from !== m.track) return; r.music = { track: (m.track + (b.dir === -1 ? n - 1 : 1)) % n, playing: true, pos: 0, at: Date.now(), by: p.id }; }
@@ -417,6 +584,8 @@ const actions = {
   },
   spot(b, r, p) { return spotAction(b, r, p); },
   spotsearch(b, r, p) { return spotSearch(b, r, p); },
+  yt(b, r, p) { return ytAction(b, r, p); },
+  ytsearch(b, r, p) { return ytSearch(b); },
   kick(b, r, p) {
     if (r.host !== p.id) throw "Only the room host can remove someone.";
     const t = other(r, p); if (!t) throw "Nobody else is here.";
@@ -504,6 +673,7 @@ async function spTick(r) {
     else if (playing && Math.abs(fpos - pos) > 2500) res = await spCall(fo, "PUT", "/me/player/seek?position_ms=" + (pos + 250));
     if (res && res.status === 429) sp.backoff = Date.now() + (res.retry || 5) * 1000;
     setErr(fo, res && res.status >= 400 ? spErr(res) : null);
+    if (!res || res.status < 300) sp.okAt = Date.now();
   } catch (e) { setErr(r.players.find(p => p.id === sp.dj), typeof e === "string" ? e : "Couldn’t reach Spotify."); }
   finally { r._busy = false; if (changed) push(r); }
 }
@@ -519,10 +689,21 @@ async function spotAction(b, r, p) {
     if (!p.spotify) throw "Connect your Spotify first.";
     const was = sp.dj; sp.on = true; sp.dj = p.id; sp.err = {}; sp.track = null; sp.backoff = 0;
     if (r.music.playing) r.music = { ...r.music, playing: false, at: Date.now() };
+    ytPause(r);
     push(r); if (was !== p.id || b.t === "start") notify(r, o, "🎧 " + p.name + " is on the aux", "Listen together on Spotify — tap to join.", "spot");
     setTimeout(() => spTick(r), 200); return;
   }
   if (b.t === "stop") { sp.on = false; push(r); return; }
+  if (b.t === "devices") {
+    if (!p.spotify) throw "Connect your Spotify first.";
+    const d = await spCall(p, "GET", "/me/player/devices"); if (d.status >= 400) throw spErr(d);
+    return { devices: (d.json && d.json.devices || []).filter(x => !x.is_restricted).map(x => ({ id: x.id, name: x.name, type: x.type, active: x.is_active })) };
+  }
+  if (b.t === "transfer") {
+    if (!p.spotify) throw "Connect your Spotify first.";
+    const res = await spCall(p, "PUT", "/me/player", { device_ids: [String(b.id || "")], play: !!(sp.on ? sp.playing : false) });
+    if (res.status >= 400) throw spErr(res); sp.okAt = 0; setTimeout(() => spTick(r), 800); return { ok: true };
+  }
   const dj = r.players.find(x => x.id === sp.dj);
   if (!sp.on || !dj || !dj.spotify) throw "Start Listen Together first.";
   let res;
@@ -531,6 +712,7 @@ async function spotAction(b, r, p) {
   else if (b.t === "next") res = await spCall(dj, "POST", "/me/player/next");
   else if (b.t === "prev") res = await spCall(dj, "POST", "/me/player/previous");
   else if (b.t === "seek") res = await spCall(dj, "PUT", "/me/player/seek?position_ms=" + Math.max(0, Math.floor(+b.pos || 0)));
+  else if (b.t === "queue") { if (!/^spotify:track:[A-Za-z0-9]+$/.test(String(b.uri))) throw "Bad track."; res = await spCall(dj, "POST", "/me/player/queue?uri=" + encodeURIComponent(b.uri)); }
   else if (b.t === "uri") { if (!/^spotify:track:[A-Za-z0-9]+$/.test(String(b.uri))) throw "Bad track."; res = await spPlayOn(dj, { uris: [b.uri] }); }
   else throw "Bad request.";
   if (res.status >= 400) throw spErr(res);
@@ -542,6 +724,77 @@ async function spotSearch(b, r, p) {
   const res = await spCall(who, "GET", "/search?type=track&limit=10&q=" + encodeURIComponent(q));
   if (res.status >= 400) throw spErr(res);
   return { tracks: ((res.json && res.json.tracks && res.json.tracks.items) || []).map(trackOf) };
+}
+// ---------- Wavelength in the app: a YouTube player on both phones, kept in sync by the server
+const YT_KEY = process.env.YOUTUBE_API_KEY || "";
+const ytId = v => { v = String(v || "").trim(); const m = /(?:youtu\.be\/|youtube\.com\/(?:watch\?(?:.*&)?v=|embed\/|shorts\/|live\/|v\/))([A-Za-z0-9_-]{11})/.exec(v); return m ? m[1] : /^[A-Za-z0-9_-]{11}$/.test(v) ? v : null; };
+const isoDur = d => { const m = /PT(?:(\d+)H)?(?:(\d+)M)?(?:(\d+)S)?/.exec(d || ""); return m ? (+m[1] || 0) * 3600 + (+m[2] || 0) * 60 + (+m[3] || 0) : 0; };
+const unent = v => String(v || "").replace(/&amp;/g, "&").replace(/&quot;/g, '"').replace(/&#39;/g, "'").replace(/&lt;/g, "<").replace(/&gt;/g, ">");
+const ytItem = (id, title, ch, dur) => ({ vid: id, title: unent(title).slice(0, 120) || "YouTube video", ch: unent(ch).slice(0, 60), thumb: `https://i.ytimg.com/vi/${id}/mqdefault.jpg`, dur: Math.max(0, Math.round(+dur || 0)) });
+const BLOCKED = "That video can’t be played outside YouTube — try another upload of the song.";
+async function ytGet(url) { let r; try { r = await fetch(url); } catch (e) { throw "Couldn’t reach YouTube."; } const j = await r.json().catch(() => ({})); return { status: r.status, j }; }
+async function ytLookup(id) {
+  if (YT_KEY) {
+    const { j } = await ytGet(`https://www.googleapis.com/youtube/v3/videos?part=snippet,contentDetails,status&id=${id}&key=${YT_KEY}`);
+    const v = j.items && j.items[0];
+    if (v) { if (v.status && v.status.embeddable === false) throw BLOCKED; return ytItem(id, v.snippet.title, v.snippet.channelTitle, isoDur(v.contentDetails.duration)); }
+    if (!j.error) throw "Couldn’t find that video.";
+  }
+  const { status, j } = await ytGet("https://www.youtube.com/oembed?format=json&url=" + encodeURIComponent("https://www.youtube.com/watch?v=" + id));
+  if (status === 401 || status === 403) throw BLOCKED;
+  if (status >= 400 || !j.title) throw "Couldn’t find that video — check the link.";
+  return ytItem(id, j.title, j.author_name, 0);
+}
+async function ytSearch(b) {
+  const q = String(b.q || "").trim().slice(0, 200); if (!q) return { items: [] };
+  const id = ytId(q); if (id) return { items: [await ytLookup(id)], link: true };
+  if (!YT_KEY) throw "Paste a YouTube link — song search needs a YouTube key on the server.";
+  const { j } = await ytGet(`https://www.googleapis.com/youtube/v3/search?part=snippet&type=video&videoEmbeddable=true&maxResults=12&q=${encodeURIComponent(q)}&key=${YT_KEY}`);
+  if (j.error) throw j.error.code === 403 ? "YouTube search is used up for today (or the key isn’t allowed). Paste a link instead." : "YouTube search failed — paste a link instead.";
+  const list = (j.items || []).filter(x => x.id && x.id.videoId); if (!list.length) return { items: [] };
+  const d = await ytGet(`https://www.googleapis.com/youtube/v3/videos?part=contentDetails&id=${list.map(x => x.id.videoId).join(",")}&key=${YT_KEY}`), dm = {};
+  (d.j.items || []).forEach(v => dm[v.id] = isoDur(v.contentDetails.duration));
+  return { items: list.map(x => ytItem(x.id.videoId, x.snippet.title, x.snippet.channelTitle, dm[x.id.videoId])) };
+}
+const ytPos = y => Math.max(0, y.pos + (y.playing ? (Date.now() - y.at) / 1000 : 0));
+function ytPause(r) { const y = r.yt; if (y && y.playing) { y.pos = ytPos(y); y.playing = false; y.at = Date.now(); } }
+function ytView(r, me) {
+  const nm = id => (r.players.find(x => x.id === id) || {}).name || "Your person";
+  const y = r.yt, card = it => it && { ...it, mine: it.by === me.id, byName: nm(it.by) };
+  return { on: y.on, cur: card(y.cur), playing: y.playing, pos: y.pos, at: y.at, queue: y.queue.map(card), search: !!YT_KEY, byName: y.by ? nm(y.by) : null };
+}
+function cleanItem(it, p) {
+  const id = ytId(it && it.vid); if (!id) throw "Bad song.";
+  return { ...ytItem(id, it.title, it.ch, it.dur), id: rid().slice(0, 10), by: p.id };
+}
+async function ytAction(b, r, p) {
+  const y = r.yt, o = other(r, p), now = Date.now();
+  const playNow = it => { if (y.cur && y.cur !== it) y.prev = y.cur; y.cur = it; y.pos = 0; y.at = now; y.playing = true; y.by = p.id; y.done = false; };
+  const quietOthers = () => { if (r.music.playing) r.music = { ...r.music, playing: false, pos: r.music.pos + (now - r.music.at) / 1000, at: now }; r.spot.on = false; };
+  const advance = () => { const nx = y.queue.shift(); if (nx) playNow(nx); else { y.playing = false; y.pos = 0; y.at = now; y.done = true; } };
+  if (b.t === "add") {
+    const it = b.item ? cleanItem(b.item, p) : { ...(await ytLookup(ytId(b.url) || "")), id: rid().slice(0, 10), by: p.id };
+    const starting = !y.on || !y.cur || !!y.done;
+    if (starting || b.now) { y.on = true; playNow(it); quietOthers(); }
+    else { if (y.queue.length >= 50) throw "The queue is full (50 songs)."; y.queue.push(it); if (o) fx(r, o, { t: "ytadd", name: p.name, title: it.title }); }
+    push(r);
+    if (starting && o) notify(r, o, "🎧 " + p.name + " started Wavelength", "Now playing: " + it.title + " — tap to listen together.", "spot");
+    return { queued: !(starting || b.now) };
+  }
+  if (!y.on || !y.cur) throw "Pick a song first.";
+  const cur = y.cur.vid;
+  if (b.t === "play") { y.pos = b.pos != null ? Math.max(0, +b.pos || 0) : ytPos(y); y.playing = true; y.at = now; quietOthers(); }
+  else if (b.t === "pause") { y.pos = ytPos(y); y.playing = false; y.at = now; }
+  else if (b.t === "seek") { y.pos = Math.max(0, +b.pos || 0); y.at = now; }
+  else if (b.t === "next") { if (b.from && b.from !== cur) return {}; advance(); }
+  else if (b.t === "err") { if (b.vid !== cur) return {}; fx(r, null, { t: "yterr", title: y.cur.title }); advance(); }
+  else if (b.t === "prev") { if (ytPos(y) > 4 || !y.prev) { y.pos = 0; y.at = now; } else { y.queue.unshift(y.cur); y.cur = y.prev; y.prev = null; y.pos = 0; y.at = now; y.playing = true; } }
+  else if (b.t === "playq") { const k = y.queue.findIndex(q => q.id === b.id); if (k < 0) return {}; const [it] = y.queue.splice(k, 1); playNow(it); quietOthers(); }
+  else if (b.t === "remove") { y.queue = y.queue.filter(q => q.id !== b.id); }
+  else if (b.t === "dur") { if (b.vid === cur && !y.cur.dur) y.cur.dur = Math.round(+b.dur || 0); else return {}; }
+  else if (b.t === "stop") { y.pos = ytPos(y); y.playing = false; y.on = false; y.at = now; }
+  else throw "Bad request.";
+  push(r); return {};
 }
 function redirectUri(req) { return SP.redirect || `${req.headers["x-forwarded-proto"] || "http"}://${req.headers.host}/spotify/callback`; }
 function spLogin(req, res, u) {
@@ -576,7 +829,7 @@ function auth(b) {
   return [r, p];
 }
 const json = (res, code, o) => { res.writeHead(code, { "Content-Type": "application/json", "Cache-Control": "no-store" }); res.end(JSON.stringify(o || {})); };
-const MIME = { ".html": "text/html; charset=utf-8", ".woff": "font/woff", ".m4a": "audio/mp4", ".mp4": "audio/mp4", ".mp3": "audio/mpeg", ".aac": "audio/aac", ".wav": "audio/wav", ".ogg": "audio/ogg", ".webm": "audio/webm", ".png": "image/png", ".json": "application/json", ".js": "text/javascript" };
+const MIME = { ".html": "text/html; charset=utf-8", ".woff": "font/woff", ".m4a": "audio/mp4", ".mp4": "video/mp4", ".jpg": "image/jpeg", ".mp3": "audio/mpeg", ".aac": "audio/aac", ".wav": "audio/wav", ".ogg": "audio/ogg", ".webm": "audio/webm", ".png": "image/png", ".json": "application/json", ".js": "text/javascript" };
 const EXT = { "audio/mp4": ".m4a", "audio/x-m4a": ".m4a", "audio/m4a": ".m4a", "audio/mpeg": ".mp3", "audio/mp3": ".mp3", "audio/aac": ".aac", "audio/wav": ".wav", "audio/x-wav": ".wav", "audio/ogg": ".ogg", "audio/webm": ".webm" };
 function sendFile(req, res, file, cache = "public, max-age=604800") {
   fs.stat(file, (e, st) => {
@@ -675,6 +928,7 @@ http.createServer((req, res) => {
   if ((req.method === "GET" || req.method === "HEAD") && um) return sendFile(req, res, path.join(UPL, um[1]));
   const vm = /^\/voice\/([a-f0-9]{16})$/.exec(u.pathname);
   if ((req.method === "GET" || req.method === "HEAD") && vm) { for (const r of rooms.values()) { const v = r.voices.find(x => x.id === vm[1]); if (v) return sendFile(req, res, path.join(VOICE, v.file), "private, max-age=86400"); } res.writeHead(404); return res.end(); }
+  if ((req.method === "GET" || req.method === "HEAD") && (u.pathname === "/intro/intro.mp4" || u.pathname === "/intro/intro.jpg")) return sendFile(req, res, path.join(__dirname, "intro", path.basename(u.pathname)), "public, max-age=86400");
   const am = /^\/avatars\/([a-z]+\.png)$/.exec(u.pathname);
   if ((req.method === "GET" || req.method === "HEAD") && am) return sendFile(req, res, path.join(__dirname, "avatars", am[1]), "public, max-age=604800");
   const fm = /^\/fonts\/(Poppins-(?:Regular|Medium|Bold)\.woff)$/.exec(u.pathname);

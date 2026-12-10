@@ -69,6 +69,7 @@ Push keys are generated automatically and stored in `data/vapid.json`. Optional 
 | `DATA_DIR` | Persistent storage path (use with a Render Disk) |
 | `SPOTIFY_CLIENT_ID`, `SPOTIFY_CLIENT_SECRET` | Spotify listen-together |
 | `SPOTIFY_REDIRECT_URI` | Only if the auto-detected `https://<host>/spotify/callback` is wrong |
+| `YOUTUBE_API_KEY` | Optional: lets Wavelength “In the app” search songs by name (without it, paste YouTube links) |
 | `VAPID_SUBJECT` | Optional contact for push services |
 
 ## Notes
@@ -79,3 +80,17 @@ Push keys are generated automatically and stored in `data/vapid.json`. Optional 
 - Voice notes: up to 60 s, last 20 kept, stored in `data/voice`.
 - Built-in songs are listed in `TRACKS` at the top of `server.js`.
 - IPs, Spotify tokens and push subscriptions are stored only in `data/rooms.json` on your own server.
+
+
+## Wavelength “In the app” — song search (optional, free)
+
+Music in the app plays through YouTube's player on both phones. It works without any setup if you paste YouTube links.
+To search songs by name:
+
+1. Go to https://console.cloud.google.com and create a project (any name).
+2. **APIs & Services → Library** → search **YouTube Data API v3** → **Enable**.
+3. **APIs & Services → Credentials → Create credentials → API key**. Copy it.
+   (Optional but wise: *Restrict key* → API restrictions → YouTube Data API v3.)
+4. Render → your service → **Environment** → add `YOUTUBE_API_KEY` = the key → Save (it redeploys).
+
+The free quota allows roughly 100 searches a day, plenty for two people.
